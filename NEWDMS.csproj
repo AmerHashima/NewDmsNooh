@@ -1,0 +1,2366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A4246A9C-F462-406A-B09A-13E94EA249A5}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NEWDMS</RootNamespace>
+    <AssemblyName>NEWDMS</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.5.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.5\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.CodeParser.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.Desktop.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v24.1, Version=24.1.4.0, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Drawing.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.DataAccess.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.ExpressApp.ConditionalAppearance.Mobile.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.ExpressApp.ConditionalAppearance.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.ExpressApp.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Office.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v24.1.Drawing, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Persistent.Base.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Persistent.BaseImpl.Xpo.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.PivotGrid.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v24.1.Export, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Sparkline.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.ASPxThemes.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.Resources.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpo.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGauges.v24.1.Core, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.1, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.1.Web, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.1.Web.WebForms, Version=24.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.14.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Protobuf.3.14.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.1.11.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.1.1.11\lib\net45\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.1.11.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.Streams.1.1.11\lib\net45\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.6.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Hash.xxHash.1.0.6\lib\net45\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.1\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.0.0\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.0.0\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.0.0\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.0.0\lib\net45\Microsoft.AI.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.0.0\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.0.0\lib\net45\Microsoft.ApplicationInsights.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="MySql.Data, Version=8.0.24.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.8.0.24\lib\net452\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.19.11.0\lib\net40\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess.EntityFramework, Version=6.122.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.EntityFramework.19.7.0\lib\net45\Oracle.ManagedDataAccess.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\netstandard1.1\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing.Design" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\netstandard1.1\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8.1\System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Ubiety.Dns.Core, Version=2.2.1.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.8.0.24\lib\net452\Ubiety.Dns.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Zstandard.Net, Version=1.1.7.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.8.0.24\lib\net452\Zstandard.Net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AccessDeny.aspx" />
+    <Content Include="Accounting\AccountModel.aspx" />
+    <Content Include="Accounting\A_Service_Rendered.aspx" />
+    <Content Include="Accounting\Bill_control.aspx" />
+    <Content Include="Accounting\FinishLab.aspx" />
+    <Content Include="Accounting\fixAdvance.aspx" />
+    <Content Include="Accounting\reports\CostsDoctorsF.aspx" />
+    <Content Include="Accounting\reports\GeneralReports\DoctorCommission.aspx" />
+    <Content Include="Accounting\reports\GeneralReports\DoctorTotalIncome.aspx" />
+    <Content Include="Accounting\reports\GeneralReports\generalReportPage.aspx" />
+    <Content Include="Accounting\reports\moneyReport\CollecdeMoney.aspx" />
+    <Content Include="Accounting\reports\moneyReport\moneyreportsPage.aspx" />
+    <Content Include="Accounting\reports\moneyReport\SalesReport.aspx" />
+    <Content Include="Accounting\reports\moneyReport\salse_crc.aspx" />
+    <Content Include="Accounting\reports\NewInsuranceDesreved.aspx" />
+    <Content Include="Accounting\reports\PatientReports\FreeOpenFileFilter.aspx" />
+    <Content Include="Accounting\reports\PatientReports\PatientReportsPage.aspx" />
+    <Content Include="Admin\AdminModel.aspx" />
+    <Content Include="Admin\Authiztions.aspx" />
+    <Content Include="Admin\BranchScr.aspx" />
+    <Content Include="Admin\DeviceScr.aspx" />
+    <Content Include="Admin\InsuranceCompany.aspx" />
+    <Content Include="Admin\InsuranceProcedures.aspx" />
+    <Content Include="Admin\InsurCategories.aspx" />
+    <Content Include="Admin\LabOperation.aspx" />
+    <Content Include="Admin\LabTechnician.aspx" />
+    <Content Include="Admin\OffersIns.aspx" />
+    <Content Include="Admin\PriceProcedure.aspx" />
+    <Content Include="Admin\Security\AddScreens.aspx" />
+    <Content Include="Admin\Security\AuthorityPage.aspx" />
+    <Content Include="Admin\Security\EmpQuickSearch.aspx" />
+    <Content Include="Admin\Security\GroupsPage.aspx" />
+    <Content Include="Admin\Security\Profile.aspx" />
+    <Content Include="Admin\Security\UsersPage.aspx" />
+    <Content Include="Admin\Treatments.aspx" />
+    <Content Include="Admin\TreatmentsCategories.aspx" />
+    <Content Include="Admin\Treatmentspopup.aspx" />
+    <Content Include="Appointment\AddAppointment.aspx" />
+    <Content Include="Appointment\ApptDatePicker.aspx" />
+    <Content Include="Appointment\Call_staff.aspx" />
+    <Content Include="Appointment\EditAppointments.aspx" />
+    <Content Include="Appointment\FreeOpenFile.aspx" />
+    <Content Include="Appointment\getData.aspx" />
+    <Content Include="Appointment\NewPrintPatientFile.aspx" />
+    <Content Include="Appointment\PatientFile.aspx" />
+    <Content Include="Appointment\PatientFileClick.aspx" />
+    <Content Include="Appointment\Patient_Tablet_Confirm.aspx" />
+    <Content Include="Appointment\Patient_Tablet_register.aspx" />
+    <Content Include="Appointment\PrintPatientsticker.aspx" />
+    <Content Include="Appointment\QuickAppt.aspx" />
+    <Content Include="Appointment\QuickSearch.aspx" />
+    <Content Include="Appointment\Registration.aspx" />
+    <Content Include="Appointment\reports\DoctorAppointments.aspx" />
+    <Content Include="Appointment\reports\DoctorScheduleFiltter.aspx" />
+    <Content Include="Appointment\reports\NewOpenFile.aspx" />
+    <Content Include="Appointment\reports\NewOpenFileWithAppt.aspx" />
+    <Content Include="Appointment\reports\NewPatient.aspx" />
+    <Content Include="Appointment\reports\PatientHistory.aspx" />
+    <Content Include="Appointment\reports\PatientStatistics.aspx" />
+    <Content Include="Appointment\SMS.aspx" />
+    <Content Include="Appointment\SMSCustom.aspx" />
+    <Content Include="Appointment\transferPatientB.aspx" />
+    <Content Include="Appointment\UploadDocTable.aspx" />
+    <Content Include="Billing\Advance_cashier.aspx" />
+    <Content Include="Billing\CashierPage.aspx" />
+    <Content Include="Billing\DiscountBill.aspx" />
+    <Content Include="Billing\Funder_cashier.aspx" />
+    <Content Include="Billing\gamayaCard.aspx" />
+    <Content Include="Billing\InsuranceBill.aspx" />
+    <Content Include="Billing\InsuranceCompanies_popup.aspx" />
+    <Content Include="Billing\insuranceCompanyCashier.aspx" />
+    <Content Include="Billing\PayBills.aspx" />
+    <Content Include="Billing\QuickSearchUnpaid.aspx" />
+    <Content Include="Billing\Recharges_cashire.aspx" />
+    <Content Include="Billing\Reports\Patient_bill_historyFilter.aspx" />
+    <Content Include="CallCenter\C_AddAppointment.aspx" />
+    <Content Include="CallCenter\C_ApptDatePicker.aspx" />
+    <Content Include="CallCenter\C_EditAppointments.aspx" />
+    <Content Include="CallCenter\C_PatientFile.aspx" />
+    <Content Include="CallCenter\C_QuickAppt.aspx" />
+    <Content Include="CallCenter\C_Registration.aspx" />
+    <Content Include="css\ar_bootstrap-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_bootstrap-responsive.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_bootstrap-wysihtml5.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_bootstrap.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_DT_bootstrap.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_jarvis-widgets.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_responsive-tables.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_theme-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\ar_theme.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bayanno.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-responsive.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.2.2\bootstrap-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.2.2\bootstrap-responsive.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.2.2\bootstrap.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.2.2\bootstrap.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.3\bootstrap-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.3\bootstrap-responsive.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.3\bootstrap.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-v2.3\bootstrap.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap-wysihtml5.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\bootstrap.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\cus-icons.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\datepicker.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\DT_bootstrap.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\font-awesome.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\font-awesome.min.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\full-width.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\fullcalendar.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\images\calendar.gif" />
+    <Content Include="css\images\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="css\images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="css\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="css\images\ui-bg_flat_100_f1f1f1_40x100.png" />
+    <Content Include="css\images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="css\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="css\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="css\images\ui-bg_highlight-soft_100_777777_1x100.png" />
+    <Content Include="css\images\ui-bg_highlight-soft_100_cccccc_1x100.png" />
+    <Content Include="css\images\ui-bg_highlight-soft_35_34333b_1x100.png" />
+    <Content Include="css\images\ui-bg_highlight-soft_75_34333b_1x100.png" />
+    <Content Include="css\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="css\images\ui-icons_222222_256x240.png" />
+    <Content Include="css\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="css\images\ui-icons_454545_256x240.png" />
+    <Content Include="css\images\ui-icons_666666_256x240.png" />
+    <Content Include="css\images\ui-icons_777777_256x240.png" />
+    <Content Include="css\images\ui-icons_888888_256x240.png" />
+    <Content Include="css\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="css\images\ui-icons_ffd27a_256x240.png" />
+    <Content Include="css\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="css\jarvis-widgets.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\jquery-ui-1.9.2.custom.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\jquery.datetimepicker.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\jquery.jgrowl.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\jquery.lightbox.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\MyCss.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\pagination.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\print-invoice.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\responsive-tables.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\select2.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\TableTools.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\theme-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\theme.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\themes\blue.css" />
+    <Content Include="css\themes\darkred.css" />
+    <Content Include="css\themes\default.css" />
+    <Content Include="css\themes\green.css" />
+    <Content Include="css\themes\purple.css" />
+    <Content Include="css\toastr-responsive.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\toastr.custom.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\uniform.default.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\wysiwyg-color.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="default.aspx" />
+    <Content Include="Doctors\AddFavTreatment.aspx" />
+    <Content Include="Doctors\choosetreat.aspx" />
+    <Content Include="Doctors\CommissionForEveryDr.aspx" />
+    <Content Include="Doctors\Consultation_Popup.aspx" />
+    <Content Include="Doctors\declarations.aspx" />
+    <Content Include="Doctors\DoctorLabRequest.aspx" />
+    <Content Include="Doctors\DoctorsAppointment.aspx" />
+    <Content Include="Doctors\reports\BillCollectedMoneyForDoctor.aspx" />
+    <Content Include="Doctors\reports\PatientTreatment_billHis.aspx" />
+    <Content Include="Doctors\Techevaluation.aspx" />
+    <Content Include="Doctors\TreatmentList.aspx" />
+    <Content Include="Doctors\TreatmentPlan.aspx" />
+    <Content Include="Doctors\TServiceRendered.aspx" />
+    <Content Include="Doctors\UserNameForComm.aspx" />
+    <Content Include="DOCUMENTS\1234.png" />
+    <Content Include="DOCUMENTS\1da16643-b36d-4aa8-9d25-0239e686b696_Capture.JPG" />
+    <Content Include="DOCUMENTS\3.JPG" />
+    <Content Include="DOCUMENTS\4.JPG" />
+    <Content Include="DOCUMENTS\Capture.JPG" />
+    <Content Include="DOCUMENTS\dbe2e763-2cb0-4800-907b-137ef6e2c95c_4.JPG" />
+    <Content Include="DOCUMENTS\Dentist-background-2-3.jpg" />
+    <Content Include="Global.asax" />
+    <Content Include="img\4hscheduleicon.png" />
+    <Content Include="img\Accounting.png" />
+    <Content Include="img\Add-Male-User.png" />
+    <Content Include="img\addPat.png" />
+    <Content Include="img\admin.png" />
+    <Content Include="img\Advance.png" />
+    <Content Include="img\advanceInfo.png" />
+    <Content Include="img\advancePhoto.jpg" />
+    <Content Include="img\adv_info.png" />
+    <Content Include="img\amchart\btn.png" />
+    <Content Include="img\amchart\dragIcon.gif" />
+    <Content Include="img\amchart\dragIconH.gif" />
+    <Content Include="img\amchart\lens.png" />
+    <Content Include="img\amchart\ss.png" />
+    <Content Include="img\animated-dentist.gif" />
+    <Content Include="img\animated-star-image-0020.gif" />
+    <Content Include="img\AppImg.png" />
+    <Content Include="img\appointment-icon-0.jpg" />
+    <Content Include="img\appointmentDoc.png" />
+    <Content Include="img\Authiztions.png" />
+    <Content Include="img\avatar\avatar_0.jpg" />
+    <Content Include="img\avatar\avatar_1.jpg" />
+    <Content Include="img\avatar\avatar_2.jpg" />
+    <Content Include="img\avatar\avatar_3.jpg" />
+    <Content Include="img\avatar\avatar_4.jpg" />
+    <Content Include="img\avatar\avatar_5.jpg" />
+    <Content Include="img\avatar\avatar_6.jpg" />
+    <Content Include="img\avatar\avatar_7.jpg" />
+    <Content Include="img\avatar\avatar_8.jpg" />
+    <Content Include="img\avatar\us.png" />
+    <Content Include="img\backgrounds\4.jpg" />
+    <Content Include="img\backgrounds\bg-jGrowl.png" />
+    <Content Include="img\backgrounds\bgnoise-10.png" />
+    <Content Include="img\backgrounds\bgnoise-15.png" />
+    <Content Include="img\backgrounds\bgnoise-5.png" />
+    <Content Include="img\backgrounds\bgnoise.png" />
+    <Content Include="img\backgrounds\current.png" />
+    <Content Include="img\backgrounds\linenpatterns.txt" />
+    <Content Include="img\backgrounds\low_contrast_linen.png" />
+    <Content Include="img\backgrounds\menu_bg.png" />
+    <Content Include="img\backgrounds\mesh.png" />
+    <Content Include="img\backgrounds\whitey.png" />
+    <Content Include="img\base-pattern.png" />
+    <Content Include="img\branchs.jpg" />
+    <Content Include="img\bullet.png" />
+    <Content Include="img\calendar.png" />
+    <Content Include="img\call-center-image.gif" />
+    <Content Include="img\CallCenter.jpg" />
+    <Content Include="img\chair.png" />
+    <Content Include="img\chat\contact.png" />
+    <Content Include="img\colorpicker\alpha.png" />
+    <Content Include="img\colorpicker\hue.png" />
+    <Content Include="img\colorpicker\saturation.png" />
+    <Content Include="img\companyInsu.jpg" />
+    <Content Include="img\control-settings.png" />
+    <Content Include="img\csshack\blue-gradient.png" />
+    <Content Include="img\csshack\green-gradient.png" />
+    <Content Include="img\csshack\orange-gradient.png" />
+    <Content Include="img\csshack\red-gradient.png" />
+    <Content Include="img\cus\license.txt" />
+    <Content Include="img\cus\sprite-compressed.png" />
+    <Content Include="img\dental-technician.jpg" />
+    <Content Include="img\dentalnurs.jpg" />
+    <Content Include="img\dentalreception.jpg" />
+    <Content Include="img\dentals\4L.png" />
+    <Content Include="img\dentals\4R.png" />
+    <Content Include="img\dentals\5L.png" />
+    <Content Include="img\dentals\5R.png" />
+    <Content Include="img\dentals\6L.png" />
+    <Content Include="img\dentals\6R.png" />
+    <Content Include="img\dentals\7L-red.png" />
+    <Content Include="img\dentals\7L.png" />
+    <Content Include="img\dentals\7R.png" />
+    <Content Include="img\dentals\8L-red.png" />
+    <Content Include="img\dentals\8L.png" />
+    <Content Include="img\dentals\8R.png" />
+    <Content Include="img\dentals\down\1L.png" />
+    <Content Include="img\dentals\down\1R.png" />
+    <Content Include="img\dentals\down\2L.png" />
+    <Content Include="img\dentals\down\2R.png" />
+    <Content Include="img\dentals\down\3L.png" />
+    <Content Include="img\dentals\down\3R.png" />
+    <Content Include="img\dentals\up\1L.png" />
+    <Content Include="img\dentals\up\1R.png" />
+    <Content Include="img\dentals\up\2L.png" />
+    <Content Include="img\dentals\up\2R.png" />
+    <Content Include="img\dentals\up\3L.png" />
+    <Content Include="img\dentals\up\3R.png" />
+    <Content Include="img\divider\divider_11x714.png" />
+    <Content Include="img\Doctor_Revenue.jpg" />
+    <Content Include="img\DT\sort_asc.png" />
+    <Content Include="img\DT\sort_asc_disabled.png" />
+    <Content Include="img\DT\sort_both.png" />
+    <Content Include="img\DT\sort_desc.png" />
+    <Content Include="img\DT\sort_desc_disabled.png" />
+    <Content Include="img\email-important.png" />
+    <Content Include="img\email-read.png" />
+    <Content Include="img\email-unread.png" />
+    <Content Include="img\errorpage\fog.png" />
+    <Content Include="img\errorpage\glow.png" />
+    <Content Include="img\errorpage\light.png" />
+    <Content Include="img\errorpage\stars-large.png" />
+    <Content Include="img\errorpage\stars-small.png" />
+    <Content Include="img\favicons\apple-touch-icon-ipad.png" />
+    <Content Include="img\favicons\apple-touch-icon-precomposed.png" />
+    <Content Include="img\favicons\apple-touch-icon-retina.png" />
+    <Content Include="img\favicons\apple-touch-icon.png" />
+    <Content Include="img\favicons\favicon.ico" />
+    <Content Include="img\favicons\logo.png" />
+    <Content Include="img\fixAdvance.jpg" />
+    <Content Include="img\freeopenfile.png" />
+    <Content Include="img\FunderPhoto.jpg" />
+    <Content Include="img\hr.png" />
+    <Content Include="img\ibutton\ibutton-slider-default.png" />
+    <Content Include="img\ibutton\ibutton-slider-giva-original.png" />
+    <Content Include="img\ibutton\ibutton-slider-giva2.png" />
+    <Content Include="img\images.png" />
+    <Content Include="img\insurance.png" />
+    <Content Include="img\insuranceComp.png" />
+    <Content Include="img\invoice\americanexpress.png" />
+    <Content Include="img\invoice\license.txt" />
+    <Content Include="img\invoice\mastercard.png" />
+    <Content Include="img\invoice\paypal.png" />
+    <Content Include="img\invoice\visa.png" />
+    <Content Include="img\jarvis\negative_48.png" />
+    <Content Include="img\jarvis\positive_48.png" />
+    <Content Include="img\jarvis\source.txt" />
+    <Content Include="img\jquery-lightbox-theme.png" />
+    <Content Include="img\keys-512.png" />
+    <Content Include="img\Lab.jpg" />
+    <Content Include="img\lab.png" />
+    <Content Include="img\loaders\misc\100.gif" />
+    <Content Include="img\loaders\misc\126.gif" />
+    <Content Include="img\loaders\misc\128.gif" />
+    <Content Include="img\loaders\misc\16-1.gif" />
+    <Content Include="img\loaders\misc\16-2.gif" />
+    <Content Include="img\loaders\misc\16-3.gif" />
+    <Content Include="img\loaders\misc\24.gif" />
+    <Content Include="img\loaders\misc\56.gif" />
+    <Content Include="img\loaders\misc\66.gif" />
+    <Content Include="img\loaders\type1\dark\12.gif" />
+    <Content Include="img\loaders\type1\dark\16.gif" />
+    <Content Include="img\loaders\type1\dark\20.gif" />
+    <Content Include="img\loaders\type1\dark\24.gif" />
+    <Content Include="img\loaders\type1\dark\32.gif" />
+    <Content Include="img\loaders\type1\light\12.gif" />
+    <Content Include="img\loaders\type1\light\16.gif" />
+    <Content Include="img\loaders\type1\light\20.gif" />
+    <Content Include="img\loaders\type1\light\24.gif" />
+    <Content Include="img\loaders\type1\light\32.gif" />
+    <Content Include="img\loaders\type2\dark\12.gif" />
+    <Content Include="img\loaders\type2\dark\16.gif" />
+    <Content Include="img\loaders\type2\dark\20.gif" />
+    <Content Include="img\loaders\type2\dark\24.gif" />
+    <Content Include="img\loaders\type2\dark\32.gif" />
+    <Content Include="img\loaders\type2\light\12.gif" />
+    <Content Include="img\loaders\type2\light\16.gif" />
+    <Content Include="img\loaders\type2\light\20.gif" />
+    <Content Include="img\loaders\type2\light\24.gif" />
+    <Content Include="img\loaders\type2\light\32.gif" />
+    <Content Include="img\loaders\type3\dark\12.gif" />
+    <Content Include="img\loaders\type3\dark\16.gif" />
+    <Content Include="img\loaders\type3\dark\20.gif" />
+    <Content Include="img\loaders\type3\dark\24.gif" />
+    <Content Include="img\loaders\type3\dark\32.gif" />
+    <Content Include="img\loaders\type3\light\12.gif" />
+    <Content Include="img\loaders\type3\light\16.gif" />
+    <Content Include="img\loaders\type3\light\20.gif" />
+    <Content Include="img\loaders\type3\light\24.gif" />
+    <Content Include="img\loaders\type3\light\32.gif" />
+    <Content Include="img\loaders\type4\light\20.gif" />
+    <Content Include="img\loaders\type4\light\26.gif" />
+    <Content Include="img\loaders\type4\light\36.gif" />
+    <Content Include="img\loaders\type4\light\46.gif" />
+    <Content Include="img\loaders\type4\light\56.gif" />
+    <Content Include="img\loaders\type5\dark\12.gif" />
+    <Content Include="img\loaders\type5\dark\16.gif" />
+    <Content Include="img\loaders\type5\dark\20.gif" />
+    <Content Include="img\loaders\type5\dark\24.gif" />
+    <Content Include="img\loaders\type5\dark\32.gif" />
+    <Content Include="img\loaders\type5\light\12.gif" />
+    <Content Include="img\loaders\type5\light\16.gif" />
+    <Content Include="img\loaders\type5\light\20.gif" />
+    <Content Include="img\loaders\type5\light\24.gif" />
+    <Content Include="img\loaders\type5\light\32.gif" />
+    <Content Include="img\loaders\type6\dark\40.gif" />
+    <Content Include="img\loaders\type6\dark\50.gif" />
+    <Content Include="img\loaders\type6\dark\60.gif" />
+    <Content Include="img\loaders\type6\dark\70.gif" />
+    <Content Include="img\loaders\type6\dark\80.gif" />
+    <Content Include="img\loaders\type6\light\40.gif" />
+    <Content Include="img\loaders\type6\light\50.gif" />
+    <Content Include="img\loaders\type6\light\60.gif" />
+    <Content Include="img\loaders\type6\light\70.gif" />
+    <Content Include="img\loaders\type6\light\80.gif" />
+    <Content Include="img\loaders\type7\light\12.gif" />
+    <Content Include="img\loaders\type7\light\16.gif" />
+    <Content Include="img\loaders\type7\light\20.gif" />
+    <Content Include="img\loaders\type7\light\24.gif" />
+    <Content Include="img\loaders\type7\light\32.gif" />
+    <Content Include="img\loading-black.gif" />
+    <Content Include="img\man-300x300.png" />
+    <Content Include="img\Manager.png" />
+    <Content Include="img\mini-counter.png" />
+    <Content Include="img\moon.png" />
+    <Content Include="img\NewLogo.png" />
+    <Content Include="img\online-users\online-user-green.png" />
+    <Content Include="img\online-users\online-user-purple.png.png" />
+    <Content Include="img\overlay-pattern.png" />
+    <Content Include="img\Paid.png" />
+    <Content Include="img\paid_stamp.gif" />
+    <Content Include="img\paid_stamp.jpeg" />
+    <Content Include="img\PDF1.png" />
+    <Content Include="img\refreshing.jpg" />
+    <Content Include="img\reportsForAll.png" />
+    <Content Include="img\select2\select2.png" />
+    <Content Include="img\select2\select2x2.png" />
+    <Content Include="img\select2\spinner.gif" />
+    <Content Include="img\service_rendered.jpg" />
+    <Content Include="img\setting-icon.png" />
+    <Content Include="img\sms-mobile.png" />
+    <Content Include="img\SmS1.png" />
+    <Content Include="img\smsLog.png" />
+    <Content Include="img\splash\ipad-landscape.png" />
+    <Content Include="img\splash\ipad-portrait.png" />
+    <Content Include="img\splash\iphone.png" />
+    <Content Include="img\start-icons\add-user.png" />
+    <Content Include="img\start-icons\mass.png" />
+    <Content Include="img\start-icons\orders.png" />
+    <Content Include="img\start-icons\pending-message.png" />
+    <Content Include="img\start-icons\stats.png" />
+    <Content Include="img\start-icons\upgrade.png" />
+    <Content Include="img\submit_ico.gif" />
+    <Content Include="img\sun.png" />
+    <Content Include="img\teeth.png" />
+    <Content Include="img\telemarckt.png" />
+    <Content Include="img\tijan_defult.png" />
+    <Content Include="img\tijan_login.png" />
+    <Content Include="img\TNewslogo.png" />
+    <Content Include="img\top\Accounting.png" />
+    <Content Include="img\top\Administration.png" />
+    <Content Include="img\top\Advance.png" />
+    <Content Include="img\top\attendance.png" />
+    <Content Include="img\top\HR.png" />
+    <Content Include="img\top\Manager.png" />
+    <Content Include="img\top\PDF.jpg" />
+    <Content Include="img\top\PDF.png" />
+    <Content Include="img\top\T.Markting.png" />
+    <Content Include="img\transparant-10.png" />
+    <Content Include="img\transparant-20.png" />
+    <Content Include="img\transparant-30.png" />
+    <Content Include="img\transparant-40.png" />
+    <Content Include="img\transparant-5.png" />
+    <Content Include="img\treatment-plan.png" />
+    <Content Include="img\treatment.jpg" />
+    <Content Include="img\treatPlan.JPG" />
+    <Content Include="img\uislider\slider_handles_5.png" />
+    <Content Include="img\uniform-skin\sprite-aristo.png" />
+    <Content Include="img\unnamed.png" />
+    <Content Include="img\user-group.jpg" />
+    <Content Include="img\UserLog.png" />
+    <Content Include="img\voice-icon-11.jpg" />
+    <Content Include="img\widget\widget-icon.png" />
+    <Content Include="js\AjaxCalls.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\config.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\date.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\datestocks.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Global.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\include\adv_charts\d3-chart-1.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\include\adv_charts\d3-chart-2.js" />
+    <Content Include="js\include\adv_charts\geochart.js" />
+    <Content Include="js\include\amchart\amchart-draw1.js" />
+    <Content Include="js\include\amchart\amchart-draw2.js" />
+    <Content Include="js\include\amchart\amchart-draw3.js" />
+    <Content Include="js\include\amchart\amchart-draw4.js" />
+    <Content Include="js\include\amchart\amcharts.js" />
+    <Content Include="js\include\amchart\images\dragIcon.gif" />
+    <Content Include="js\include\amchart\images\dragIconH.gif" />
+    <Content Include="js\include\amchart\images\lens.png" />
+    <Content Include="js\include\amchart\licence.txt" />
+    <Content Include="js\include\assets\DT\swf\copy_csv_xls.swf" />
+    <Content Include="js\include\assets\DT\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="js\include\bootbox.min.js" />
+    <Content Include="js\include\bootstrap-colorpicker.min.js" />
+    <Content Include="js\include\bootstrap-datepicker.min.js" />
+    <Content Include="js\include\bootstrap-datepicker.min2.js" />
+    <Content Include="js\include\bootstrap-progressbar.min.js" />
+    <Content Include="js\include\bootstrap-timepicker.min.js" />
+    <Content Include="js\include\bootstrap-wysihtml5.min.js" />
+    <Content Include="js\include\bootstrap.min.js" />
+    <Content Include="js\include\bootstrap.wizard.min.js" />
+    <Content Include="js\include\d3.v3.min.js" />
+    <Content Include="js\include\developer_\bootbox.js" />
+    <Content Include="js\include\developer_\bootstrap-colorpicker.js" />
+    <Content Include="js\include\developer_\bootstrap-datepicker.js" />
+    <Content Include="js\include\developer_\bootstrap-progressbar.js" />
+    <Content Include="js\include\developer_\bootstrap-timepicker.js" />
+    <Content Include="js\include\developer_\bootstrap-wysihtml5.js" />
+    <Content Include="js\include\developer_\bootstrap.js" />
+    <Content Include="js\include\developer_\bootstrap.wizard.js" />
+    <Content Include="js\include\developer_\d3.v3.js" />
+    <Content Include="js\include\developer_\DT_bootstrap.js" />
+    <Content Include="js\include\developer_\jarvis.widget.js" />
+    <Content Include="js\include\developer_\jquery.accordion.js" />
+    <Content Include="js\include\developer_\jquery.dataTables.js" />
+    <Content Include="js\include\developer_\jquery.easy-pie-chart.js" />
+    <Content Include="js\include\developer_\jquery.excanvas.js" />
+    <Content Include="js\include\developer_\jquery.flot.cust.js" />
+    <Content Include="js\include\developer_\jquery.flot.fillbetween.js" />
+    <Content Include="js\include\developer_\jquery.flot.orderBar.js" />
+    <Content Include="js\include\developer_\jquery.flot.pie.js" />
+    <Content Include="js\include\developer_\jquery.flot.resize.js" />
+    <Content Include="js\include\developer_\jquery.flot.tooltip.js" />
+    <Content Include="js\include\developer_\jquery.fullcalendar.js" />
+    <Content Include="js\include\developer_\jquery.ibutton.js" />
+    <Content Include="js\include\developer_\jquery.inbox.slashc.sliding-menu.js" />
+    <Content Include="js\include\developer_\jquery.jgrowl.js" />
+    <Content Include="js\include\developer_\jquery.maskedinput.js" />
+    <Content Include="js\include\developer_\jquery.placeholder.js" />
+    <Content Include="js\include\developer_\jquery.sparkline.js" />
+    <Content Include="js\include\developer_\jquery.ui.touch-punch.js" />
+    <Content Include="js\include\developer_\jquery.uniform.js" />
+    <Content Include="js\include\developer_\justgage.js" />
+    <Content Include="js\include\developer_\mobiledevices.js" />
+    <Content Include="js\include\developer_\morris.js" />
+    <Content Include="js\include\developer_\respond.js" />
+    <Content Include="js\include\developer_\responsive-tables.js" />
+    <Content Include="js\include\developer_\select2.js" />
+    <Content Include="js\include\developer_\selectnav.js" />
+    <Content Include="js\include\DT_bootstrap.js" />
+    <Content Include="js\include\DT_bootstrap.min.js" />
+    <Content Include="js\include\jarvis.widget.min.js" />
+    <Content Include="js\include\jquery.accordion.min.js" />
+    <Content Include="js\include\jquery.dataTables.min.js" />
+    <Content Include="js\include\jquery.easy-pie-chart.min.js" />
+    <Content Include="js\include\jquery.excanvas.min.js" />
+    <Content Include="js\include\jquery.flot.cust.min.js" />
+    <Content Include="js\include\jquery.flot.fillbetween.min.js" />
+    <Content Include="js\include\jquery.flot.orderBar.min.js" />
+    <Content Include="js\include\jquery.flot.pie.min.js" />
+    <Content Include="js\include\jquery.flot.resize.min.js" />
+    <Content Include="js\include\jquery.flot.tooltip.min.js" />
+    <Content Include="js\include\jquery.fullcalendar.min.js" />
+    <Content Include="js\include\jquery.ibutton.min.js" />
+    <Content Include="js\include\jquery.inbox.slashc.sliding-menu.js" />
+    <Content Include="js\include\jquery.jgrowl.min.js" />
+    <Content Include="js\include\jquery.maskedinput.min.js" />
+    <Content Include="js\include\jquery.placeholder.min.js" />
+    <Content Include="js\include\jquery.sparkline.min.js" />
+    <Content Include="js\include\jquery.ui.touch-punch.min.js" />
+    <Content Include="js\include\jquery.uniform.min.js" />
+    <Content Include="js\include\jquery.validate.min.js" />
+    <Content Include="js\include\json2.js" />
+    <Content Include="js\include\justgage.min.js" />
+    <Content Include="js\include\mobiledevices.min.js" />
+    <Content Include="js\include\morris-chart-settings.js" />
+    <Content Include="js\include\morris.min.js" />
+    <Content Include="js\include\raphael.2.1.0.min.js" />
+    <Content Include="js\include\respond.min.js" />
+    <Content Include="js\include\responsive-tables.min.js" />
+    <Content Include="js\include\select2.min.js" />
+    <Content Include="js\include\selectnav.min.js" />
+    <Content Include="js\include\slimScroll.js" />
+    <Content Include="js\include\slimScroll.min.js" />
+    <Content Include="js\include\TableTools.js" />
+    <Content Include="js\include\TableTools.min.js" />
+    <Content Include="js\include\toastr.js" />
+    <Content Include="js\include\toastr.min.js" />
+    <Content Include="js\include\wysihtml5-0.3.0.js" />
+    <Content Include="js\include\wysihtml5-0.3.0.min.js" />
+    <Content Include="js\include\ZeroClipboard.js" />
+    <Content Include="js\include\ZeroClipboard.min.js" />
+    <Content Include="js\ipad\jquery.signature\excanvas.js" />
+    <Content Include="js\ipad\jquery.signature\jquery.signature.css" />
+    <Content Include="js\ipad\jquery.signature\jquery.signature.js" />
+    <Content Include="js\ipad\jquery.signature\jquery.signature.min.js" />
+    <Content Include="js\ipad\jquery.signature\signatureBasic.html" />
+    <Content Include="js\ipad\jquery.ui.touch-punch.js" />
+    <Content Include="js\ipad\signature_pad-master\.gitignore" />
+    <Content Include="js\ipad\signature_pad-master\css\signature-pad.css" />
+    <Content Include="js\ipad\signature_pad-master\Gruntfile.js" />
+    <Content Include="js\ipad\signature_pad-master\js\app.js" />
+    <Content Include="js\ipad\signature_pad-master\js\signature_pad.js" />
+    <Content Include="js\ipad\signature_pad-master\signature_pad.js" />
+    <Content Include="js\ipad\signature_pad-master\signature_pad.min.js" />
+    <Content Include="js\ipad\signature_pad-master\src\signature_pad.js" />
+    <Content Include="js\ipad\signature_pad.min2.js" />
+    <Content Include="js\jquery-1.8.3.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-2.1.1.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-latest.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-ui-1.9.2.custom.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery-ui.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.cookie.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.datetimepicker.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.jqprint.0.3.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\jquery.scrollTableBody-1.0.0.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\jquery.1.8_old\jquery.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\jquery.migrate-1.0.0.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\jquery.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\jquery.ui.1.8.2_old\jquery.ui.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\jquery.ui.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\jquery.ui.touch-punch.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\jquery.ui.touch-punch.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\libs\less.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\lightbox.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\numericInput.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\Pager.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\responsivevoice.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\src\css\images\anchor.gif" />
+    <Content Include="js\src\css\jquery.tree.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\src\css\_jquery.treednd.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\src\js\jquery.tree.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\underscore-1.5.2.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\xml2json.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Lab\LabModel.aspx" />
+    <Content Include="Lab\LabRequestsDoctots.aspx" />
+    <Content Include="Lab\PhotoLab.aspx" />
+    <Content Include="Lab\PrintReadyTryFilter.aspx" />
+    <Content Include="less\readme\README.txt" />
+    <Content Include="Login.aspx" />
+    <Content Include="Manager\DoctorSchedule.aspx" />
+    <Content Include="Manager\ManagerModel.aspx" />
+    <Content Include="Manager\ModifyS_chedule.aspx" />
+    <Content Include="Manager\M_Bill_control.aspx" />
+    <Content Include="Manager\reports\NewCollectedMoney.aspx" />
+    <Content Include="Manager\reports\NewSales.aspx" />
+    <Content Include="Manager\reports\Patientbirthday.aspx" />
+    <Content Include="Manager\reports\PatientOrtho.aspx" />
+    <Content Include="Manager\ResetAdvancePatien.aspx" />
+    <Content Include="New_css\style.css" />
+    <Content Include="packages.config" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font\fontawesome-webfont.eot">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font\fontawesome-webfont.svg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font\fontawesome-webfont.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font\fontawesome-webfont.woff">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="font\FontAwesome.otf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="js\src\css\images\anchor.xcf" />
+    <Content Include="less\accordion.less" />
+    <Content Include="less\alerts.less" />
+    <Content Include="less\bootstrap-wysihtml5.less" />
+    <Content Include="less\bootstrap.less" />
+    <Content Include="less\breadcrumbs.less" />
+    <Content Include="less\button-groups.less" />
+    <Content Include="less\buttons.less" />
+    <Content Include="less\carousel.less" />
+    <Content Include="less\close.less" />
+    <Content Include="less\code.less" />
+    <Content Include="less\component-animations.less" />
+    <Content Include="less\cus-icons.less" />
+    <Content Include="less\datepicker.less" />
+    <Content Include="less\dropdowns.less" />
+    <Content Include="less\DT_bootstrap.less" />
+    <Content Include="less\font-awesome.less" />
+    <Content Include="less\forms.less" />
+    <Content Include="less\full-width.less" />
+    <Content Include="less\fullcalendar.less" />
+    <Content Include="less\grid.less" />
+    <Content Include="less\hero-unit.less" />
+    <Content Include="less\jarvis-widgets.less" />
+    <Content Include="less\jquery.jgrowl.less" />
+    <Content Include="less\labels-badges.less" />
+    <Content Include="less\layouts.less" />
+    <Content Include="less\media.less" />
+    <Content Include="less\mixins.less" />
+    <Content Include="less\mixins_cust.less" />
+    <Content Include="less\modals.less" />
+    <Content Include="less\navbar.less" />
+    <Content Include="less\navs.less" />
+    <Content Include="less\pager.less" />
+    <Content Include="less\pagination.less" />
+    <Content Include="less\popovers.less" />
+    <Content Include="less\print-invoice.less" />
+    <Content Include="less\progress-bars.less" />
+    <Content Include="less\reset.less" />
+    <Content Include="less\responsive-1200px-min.less" />
+    <Content Include="less\responsive-767px-max.less" />
+    <Content Include="less\responsive-768px-979px.less" />
+    <Content Include="less\responsive-navbar.less" />
+    <Content Include="less\responsive-tables.less" />
+    <Content Include="less\responsive-utilities.less" />
+    <Content Include="less\responsive.less" />
+    <Content Include="less\scaffolding.less" />
+    <Content Include="less\select2.less" />
+    <Content Include="less\sprites.less" />
+    <Content Include="less\tables.less" />
+    <Content Include="less\TableTools.less" />
+    <Content Include="less\theme-responsive.less" />
+    <Content Include="less\theme.less" />
+    <Content Include="less\thumbnails.less" />
+    <Content Include="less\toastr-responsive.less" />
+    <Content Include="less\toastr.custom.less" />
+    <Content Include="less\tooltip.less" />
+    <Content Include="less\type.less" />
+    <Content Include="less\uniform.default.less" />
+    <Content Include="less\utilities.less" />
+    <Content Include="less\variables.less" />
+    <Content Include="less\wells.less" />
+    <Content Include="less\wysiwyg-color.less" />
+    <Content Include="ReportViewer.aspx" />
+    <Content Include="signatureT_Plan\1663629328.png" />
+    <Content Include="Site1.Master" />
+    <Content Include="PoPUP.Master" />
+    <Content Include="DataSetForReports.xsc">
+      <DependentUpon>DataSetForReports.xsd</DependentUpon>
+    </Content>
+    <Content Include="DataSet1.xsc">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Content>
+    <None Include="DataSet1.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSet1.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="DataSet1.xss">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Content>
+    <None Include="DataSetForReports.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetForReports1.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="DataSetForReports.xss">
+      <DependentUpon>DataSetForReports.xsd</DependentUpon>
+    </Content>
+    <Content Include="DECLARATIONS\tijan_Fixed_declaration.pdf" />
+    <Content Include="DECLARATIONS\tijan_implant_declaration.pdf" />
+    <Content Include="DECLARATIONS\tijan_ortho_declaration.pdf" />
+    <Content Include="DECLARATIONS\tijan_rct_declarationdoc.pdf" />
+    <Content Include="DECLARATIONS\tijan_Sick_leave_form.pdf" />
+    <Content Include="DECLARATIONS\tijan_surgery_declaration.pdf" />
+    <Content Include="DECLARATIONS\tijan_Treatment_of_employees.pdf" />
+    <Content Include="js\ipad\signature_pad-master\.codeclimate.yml" />
+    <Content Include="js\ipad\signature_pad-master\.jshintrc" />
+    <Content Include="js\ipad\signature_pad-master\bower.json" />
+    <Content Include="js\ipad\signature_pad-master\CHANGELOG.md" />
+    <Content Include="js\ipad\signature_pad-master\package.json" />
+    <Content Include="js\ipad\signature_pad-master\README.md" />
+    <None Include="Properties\PublishProfiles\Tijan.pubxml" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="UserControls\LabCtrl1.ascx" />
+    <Content Include="UserControls\TPlanCtrl.ascx" />
+    <Content Include="UserControls\TreatmentCtrl.ascx" />
+    <Content Include="UserControls\TreatmentCtrlFavorit.ascx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessDeny.aspx.cs">
+      <DependentUpon>AccessDeny.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessDeny.aspx.designer.cs">
+      <DependentUpon>AccessDeny.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\AccountModel.aspx.cs">
+      <DependentUpon>AccountModel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\AccountModel.aspx.designer.cs">
+      <DependentUpon>AccountModel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\A_Service_Rendered.aspx.cs">
+      <DependentUpon>A_Service_Rendered.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\A_Service_Rendered.aspx.designer.cs">
+      <DependentUpon>A_Service_Rendered.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\Bill_control.aspx.cs">
+      <DependentUpon>Bill_control.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\Bill_control.aspx.designer.cs">
+      <DependentUpon>Bill_control.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\FinishLab.aspx.cs">
+      <DependentUpon>FinishLab.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\FinishLab.aspx.designer.cs">
+      <DependentUpon>FinishLab.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\fixAdvance.aspx.cs">
+      <DependentUpon>fixAdvance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\fixAdvance.aspx.designer.cs">
+      <DependentUpon>fixAdvance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\CostForDocReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\CostForDocReport1.Designer.cs">
+      <DependentUpon>CostForDocReport1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\CostsDoctorsF.aspx.cs">
+      <DependentUpon>CostsDoctorsF.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\CostsDoctorsF.aspx.designer.cs">
+      <DependentUpon>CostsDoctorsF.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorCommission.aspx.cs">
+      <DependentUpon>DoctorCommission.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorCommission.aspx.designer.cs">
+      <DependentUpon>DoctorCommission.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorCommissionReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorCommissionReport.Designer.cs">
+      <DependentUpon>DoctorCommissionReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorTotalIncome.aspx.cs">
+      <DependentUpon>DoctorTotalIncome.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorTotalIncome.aspx.designer.cs">
+      <DependentUpon>DoctorTotalIncome.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorTotalIncomeReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\DoctorTotalIncomeReport.Designer.cs">
+      <DependentUpon>DoctorTotalIncomeReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\generalReportPage.aspx.cs">
+      <DependentUpon>generalReportPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\GeneralReports\generalReportPage.aspx.designer.cs">
+      <DependentUpon>generalReportPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\insuranceLitter1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\insuranceLitter1.Designer.cs">
+      <DependentUpon>insuranceLitter1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\insuranceLitter2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\insuranceLitter2.Designer.cs">
+      <DependentUpon>insuranceLitter2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\CollecdeMoney.aspx.cs">
+      <DependentUpon>CollecdeMoney.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\CollecdeMoney.aspx.designer.cs">
+      <DependentUpon>CollecdeMoney.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\CollecdeMoneyReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\CollecdeMoneyReport1.Designer.cs">
+      <DependentUpon>CollecdeMoneyReport1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\moneyreportsPage.aspx.cs">
+      <DependentUpon>moneyreportsPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\moneyreportsPage.aspx.designer.cs">
+      <DependentUpon>moneyreportsPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\SalesReport.aspx.cs">
+      <DependentUpon>SalesReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\SalesReport.aspx.designer.cs">
+      <DependentUpon>SalesReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\SALES_Report1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\SALES_Report1.Designer.cs">
+      <DependentUpon>SALES_Report1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\salse_crc.aspx.cs">
+      <DependentUpon>salse_crc.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\salse_crc.aspx.designer.cs">
+      <DependentUpon>salse_crc.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\salse_crcReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\moneyReport\salse_crcReport1.Designer.cs">
+      <DependentUpon>salse_crcReport1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\NewInsuranceDesreved.aspx.cs">
+      <DependentUpon>NewInsuranceDesreved.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\NewInsuranceDesreved.aspx.designer.cs">
+      <DependentUpon>NewInsuranceDesreved.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\N_InsuranceDesrReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\N_InsuranceDesrReport1.Designer.cs">
+      <DependentUpon>N_InsuranceDesrReport1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\PatientReports\FreeOpenFileFilter.aspx.cs">
+      <DependentUpon>FreeOpenFileFilter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\PatientReports\FreeOpenFileFilter.aspx.designer.cs">
+      <DependentUpon>FreeOpenFileFilter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\PatientReports\FreeOpenFileReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\PatientReports\FreeOpenFileReport.Designer.cs">
+      <DependentUpon>FreeOpenFileReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\reports\PatientReports\PatientReportsPage.aspx.cs">
+      <DependentUpon>PatientReportsPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accounting\reports\PatientReports\PatientReportsPage.aspx.designer.cs">
+      <DependentUpon>PatientReportsPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminModel.aspx.cs">
+      <DependentUpon>AdminModel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminModel.aspx.designer.cs">
+      <DependentUpon>AdminModel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Authiztions.aspx.cs">
+      <DependentUpon>Authiztions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Authiztions.aspx.designer.cs">
+      <DependentUpon>Authiztions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\BranchScr.aspx.cs">
+      <DependentUpon>BranchScr.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\BranchScr.aspx.designer.cs">
+      <DependentUpon>BranchScr.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\DeviceScr.aspx.cs">
+      <DependentUpon>DeviceScr.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\DeviceScr.aspx.designer.cs">
+      <DependentUpon>DeviceScr.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\InsuranceCompany.aspx.cs">
+      <DependentUpon>InsuranceCompany.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\InsuranceCompany.aspx.designer.cs">
+      <DependentUpon>InsuranceCompany.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\InsuranceProcedures.aspx.cs">
+      <DependentUpon>InsuranceProcedures.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\InsuranceProcedures.aspx.designer.cs">
+      <DependentUpon>InsuranceProcedures.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\InsurCategories.aspx.cs">
+      <DependentUpon>InsurCategories.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\InsurCategories.aspx.designer.cs">
+      <DependentUpon>InsurCategories.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\LabOperation.aspx.cs">
+      <DependentUpon>LabOperation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\LabOperation.aspx.designer.cs">
+      <DependentUpon>LabOperation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\LabTechnician.aspx.cs">
+      <DependentUpon>LabTechnician.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\LabTechnician.aspx.designer.cs">
+      <DependentUpon>LabTechnician.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\OffersIns.aspx.cs">
+      <DependentUpon>OffersIns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\OffersIns.aspx.designer.cs">
+      <DependentUpon>OffersIns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\PriceProcedure.aspx.cs">
+      <DependentUpon>PriceProcedure.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\PriceProcedure.aspx.designer.cs">
+      <DependentUpon>PriceProcedure.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Security\AddScreens.aspx.cs">
+      <DependentUpon>AddScreens.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Security\AddScreens.aspx.designer.cs">
+      <DependentUpon>AddScreens.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Security\AuthorityPage.aspx.cs">
+      <DependentUpon>AuthorityPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Security\AuthorityPage.aspx.designer.cs">
+      <DependentUpon>AuthorityPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Security\EmpQuickSearch.aspx.cs">
+      <DependentUpon>EmpQuickSearch.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Security\EmpQuickSearch.aspx.designer.cs">
+      <DependentUpon>EmpQuickSearch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Security\GroupsPage.aspx.cs">
+      <DependentUpon>GroupsPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Security\GroupsPage.aspx.designer.cs">
+      <DependentUpon>GroupsPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Security\Profile.aspx.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Security\Profile.aspx.designer.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Security\UsersPage.aspx.cs">
+      <DependentUpon>UsersPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Security\UsersPage.aspx.designer.cs">
+      <DependentUpon>UsersPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Treatments.aspx.cs">
+      <DependentUpon>Treatments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Treatments.aspx.designer.cs">
+      <DependentUpon>Treatments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\TreatmentsCategories.aspx.cs">
+      <DependentUpon>TreatmentsCategories.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\TreatmentsCategories.aspx.designer.cs">
+      <DependentUpon>TreatmentsCategories.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Treatmentspopup.aspx.cs">
+      <DependentUpon>Treatmentspopup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Treatmentspopup.aspx.designer.cs">
+      <DependentUpon>Treatmentspopup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\AddAppointment.aspx.cs">
+      <DependentUpon>AddAppointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\AddAppointment.aspx.designer.cs">
+      <DependentUpon>AddAppointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\ApptDatePicker.aspx.cs">
+      <DependentUpon>ApptDatePicker.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\ApptDatePicker.aspx.designer.cs">
+      <DependentUpon>ApptDatePicker.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\Call_staff.aspx.cs">
+      <DependentUpon>Call_staff.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\Call_staff.aspx.designer.cs">
+      <DependentUpon>Call_staff.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\EditAppointments.aspx.cs">
+      <DependentUpon>EditAppointments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\EditAppointments.aspx.designer.cs">
+      <DependentUpon>EditAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\FreeOpenFile.aspx.cs">
+      <DependentUpon>FreeOpenFile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\FreeOpenFile.aspx.designer.cs">
+      <DependentUpon>FreeOpenFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\getData.aspx.cs">
+      <DependentUpon>getData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\getData.aspx.designer.cs">
+      <DependentUpon>getData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\NewPrintPatientFile.aspx.cs">
+      <DependentUpon>NewPrintPatientFile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\NewPrintPatientFile.aspx.designer.cs">
+      <DependentUpon>NewPrintPatientFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\PatientFile.aspx.cs">
+      <DependentUpon>PatientFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\PatientFile.aspx.designer.cs">
+      <DependentUpon>PatientFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\PatientFileClick.aspx.cs">
+      <DependentUpon>PatientFileClick.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\PatientFileClick.aspx.designer.cs">
+      <DependentUpon>PatientFileClick.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\Patient_Tablet_Confirm.aspx.cs">
+      <DependentUpon>Patient_Tablet_Confirm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\Patient_Tablet_Confirm.aspx.designer.cs">
+      <DependentUpon>Patient_Tablet_Confirm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\Patient_Tablet_register.aspx.cs">
+      <DependentUpon>Patient_Tablet_register.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\Patient_Tablet_register.aspx.designer.cs">
+      <DependentUpon>Patient_Tablet_register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\PrintPatientsticker.aspx.cs">
+      <DependentUpon>PrintPatientsticker.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\PrintPatientsticker.aspx.designer.cs">
+      <DependentUpon>PrintPatientsticker.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\QuickAppt.aspx.cs">
+      <DependentUpon>QuickAppt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\QuickAppt.aspx.designer.cs">
+      <DependentUpon>QuickAppt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\QuickSearch.aspx.cs">
+      <DependentUpon>QuickSearch.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\QuickSearch.aspx.designer.cs">
+      <DependentUpon>QuickSearch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\Registration.aspx.cs">
+      <DependentUpon>Registration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\Registration.aspx.designer.cs">
+      <DependentUpon>Registration.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorAppointments.aspx.cs">
+      <DependentUpon>DoctorAppointments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorAppointments.aspx.designer.cs">
+      <DependentUpon>DoctorAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorAppointmentsReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorAppointmentsReport.Designer.cs">
+      <DependentUpon>DoctorAppointmentsReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorScheduleFiltter.aspx.cs">
+      <DependentUpon>DoctorScheduleFiltter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorScheduleFiltter.aspx.designer.cs">
+      <DependentUpon>DoctorScheduleFiltter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorScheduleReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\DoctorScheduleReport.Designer.cs">
+      <DependentUpon>DoctorScheduleReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFile.aspx.cs">
+      <DependentUpon>NewOpenFile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFile.aspx.designer.cs">
+      <DependentUpon>NewOpenFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFileReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFileReport.Designer.cs">
+      <DependentUpon>NewOpenFileReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFileWithAppt.aspx.cs">
+      <DependentUpon>NewOpenFileWithAppt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFileWithAppt.aspx.designer.cs">
+      <DependentUpon>NewOpenFileWithAppt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFileWithApptReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\NewOpenFileWithApptReport.Designer.cs">
+      <DependentUpon>NewOpenFileWithApptReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\NewPatient.aspx.cs">
+      <DependentUpon>NewPatient.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\NewPatient.aspx.designer.cs">
+      <DependentUpon>NewPatient.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\NewPatientReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\NewPatientReport.Designer.cs">
+      <DependentUpon>NewPatientReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientHistory.aspx.cs">
+      <DependentUpon>PatientHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientHistory.aspx.designer.cs">
+      <DependentUpon>PatientHistory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientHistoryReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientHistoryReport.Designer.cs">
+      <DependentUpon>PatientHistoryReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientStatistics.aspx.cs">
+      <DependentUpon>PatientStatistics.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientStatistics.aspx.designer.cs">
+      <DependentUpon>PatientStatistics.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientStatisticsReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\PatientStatisticsReport.Designer.cs">
+      <DependentUpon>PatientStatisticsReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\PrintOpFile.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\PrintOpFile.Designer.cs">
+      <DependentUpon>PrintOpFile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\reports\Print_P_FileReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Appointment\reports\Print_P_FileReport1.Designer.cs">
+      <DependentUpon>Print_P_FileReport1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\SMS.aspx.cs">
+      <DependentUpon>SMS.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\SMS.aspx.designer.cs">
+      <DependentUpon>SMS.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\SMSCustom.aspx.cs">
+      <DependentUpon>SMSCustom.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\SMSCustom.aspx.designer.cs">
+      <DependentUpon>SMSCustom.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\transferPatientB.aspx.cs">
+      <DependentUpon>transferPatientB.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Appointment\transferPatientB.aspx.designer.cs">
+      <DependentUpon>transferPatientB.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\UploadDocTable.aspx.cs">
+      <DependentUpon>UploadDocTable.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\UploadDocTable.aspx.designer.cs">
+      <DependentUpon>UploadDocTable.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Advance_cashier.aspx.cs">
+      <DependentUpon>Advance_cashier.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\Advance_cashier.aspx.designer.cs">
+      <DependentUpon>Advance_cashier.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\CashierPage.aspx.cs">
+      <DependentUpon>CashierPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\CashierPage.aspx.designer.cs">
+      <DependentUpon>CashierPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\DiscountBill.aspx.cs">
+      <DependentUpon>DiscountBill.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\DiscountBill.aspx.designer.cs">
+      <DependentUpon>DiscountBill.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Funder_cashier.aspx.cs">
+      <DependentUpon>Funder_cashier.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\Funder_cashier.aspx.designer.cs">
+      <DependentUpon>Funder_cashier.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\gamayaCard.aspx.cs">
+      <DependentUpon>gamayaCard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\gamayaCard.aspx.designer.cs">
+      <DependentUpon>gamayaCard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\InsuranceBill.aspx.cs">
+      <DependentUpon>InsuranceBill.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\InsuranceBill.aspx.designer.cs">
+      <DependentUpon>InsuranceBill.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\InsuranceCompanies_popup.aspx.cs">
+      <DependentUpon>InsuranceCompanies_popup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\InsuranceCompanies_popup.aspx.designer.cs">
+      <DependentUpon>InsuranceCompanies_popup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\insuranceCompanyCashier.aspx.cs">
+      <DependentUpon>insuranceCompanyCashier.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\insuranceCompanyCashier.aspx.designer.cs">
+      <DependentUpon>insuranceCompanyCashier.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\PayBills.aspx.cs">
+      <DependentUpon>PayBills.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\PayBills.aspx.designer.cs">
+      <DependentUpon>PayBills.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\QuickSearchUnpaid.aspx.cs">
+      <DependentUpon>QuickSearchUnpaid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\QuickSearchUnpaid.aspx.designer.cs">
+      <DependentUpon>QuickSearchUnpaid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Recharges_cashire.aspx.cs">
+      <DependentUpon>Recharges_cashire.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\Recharges_cashire.aspx.designer.cs">
+      <DependentUpon>Recharges_cashire.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\ADVANCE_INFO.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\ADVANCE_INFO.Designer.cs">
+      <DependentUpon>ADVANCE_INFO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PatBillHist.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PatBillHist.Designer.cs">
+      <DependentUpon>PatBillHist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PatBillHistUnpaid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PatBillHistUnpaid.Designer.cs">
+      <DependentUpon>PatBillHistUnpaid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\Patient_bill_historyFilter.aspx.cs">
+      <DependentUpon>Patient_bill_historyFilter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\Patient_bill_historyFilter.aspx.designer.cs">
+      <DependentUpon>Patient_bill_historyFilter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintAdvanceBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintAdvanceBill.Designer.cs">
+      <DependentUpon>PrintAdvanceBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintBillRequest.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintBillRequest.Designer.cs">
+      <DependentUpon>PrintBillRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintLabBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintLabBill.Designer.cs">
+      <DependentUpon>PrintLabBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintRechargBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintRechargBill.Designer.cs">
+      <DependentUpon>PrintRechargBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintRequest.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintRequest.Designer.cs">
+      <DependentUpon>PrintRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintTreatBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintTreatBill.Designer.cs">
+      <DependentUpon>PrintTreatBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintTreatInsuranceBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Billing\Reports\PrintTreatInsuranceBill.Designer.cs">
+      <DependentUpon>PrintTreatInsuranceBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CallCenter\C_AddAppointment.aspx.cs">
+      <DependentUpon>C_AddAppointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCenter\C_AddAppointment.aspx.designer.cs">
+      <DependentUpon>C_AddAppointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCenter\C_ApptDatePicker.aspx.cs">
+      <DependentUpon>C_ApptDatePicker.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCenter\C_ApptDatePicker.aspx.designer.cs">
+      <DependentUpon>C_ApptDatePicker.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCenter\C_EditAppointments.aspx.cs">
+      <DependentUpon>C_EditAppointments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCenter\C_EditAppointments.aspx.designer.cs">
+      <DependentUpon>C_EditAppointments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCenter\C_PatientFile.aspx.cs">
+      <DependentUpon>C_PatientFile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCenter\C_PatientFile.aspx.designer.cs">
+      <DependentUpon>C_PatientFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCenter\C_QuickAppt.aspx.cs">
+      <DependentUpon>C_QuickAppt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCenter\C_QuickAppt.aspx.designer.cs">
+      <DependentUpon>C_QuickAppt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CallCenter\C_Registration.aspx.cs">
+      <DependentUpon>C_Registration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallCenter\C_Registration.aspx.designer.cs">
+      <DependentUpon>C_Registration.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataSet1.cs">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="EntityModel\DmsEntities.cs" />
+    <Compile Include="EntityModel\DmsDbContext.cs" />
+    <Compile Include="EntityModel\CreateLocalDatabase.cs" />
+    <Compile Include="DataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSetForReports1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetForReports.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="default.aspx.cs">
+      <DependentUpon>default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="default.aspx.designer.cs">
+      <DependentUpon>default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\AddFavTreatment.aspx.cs">
+      <DependentUpon>AddFavTreatment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\AddFavTreatment.aspx.designer.cs">
+      <DependentUpon>AddFavTreatment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\choosetreat.aspx.cs">
+      <DependentUpon>choosetreat.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\choosetreat.aspx.designer.cs">
+      <DependentUpon>choosetreat.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\CommissionForEveryDr.aspx.cs">
+      <DependentUpon>CommissionForEveryDr.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\CommissionForEveryDr.aspx.designer.cs">
+      <DependentUpon>CommissionForEveryDr.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\Consultation_Popup.aspx.cs">
+      <DependentUpon>Consultation_Popup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\Consultation_Popup.aspx.designer.cs">
+      <DependentUpon>Consultation_Popup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\declarations.aspx.cs">
+      <DependentUpon>declarations.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\declarations.aspx.designer.cs">
+      <DependentUpon>declarations.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\DoctorLabRequest.aspx.cs">
+      <DependentUpon>DoctorLabRequest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\DoctorLabRequest.aspx.designer.cs">
+      <DependentUpon>DoctorLabRequest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\DoctorsAppointment.aspx.cs">
+      <DependentUpon>DoctorsAppointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\DoctorsAppointment.aspx.designer.cs">
+      <DependentUpon>DoctorsAppointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\reports\BillCollectedMoneyForDoctor.aspx.cs">
+      <DependentUpon>BillCollectedMoneyForDoctor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\reports\BillCollectedMoneyForDoctor.aspx.designer.cs">
+      <DependentUpon>BillCollectedMoneyForDoctor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\reports\BillCollectedMoneyForDoctorReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Doctors\reports\BillCollectedMoneyForDoctorReport.Designer.cs">
+      <DependentUpon>BillCollectedMoneyForDoctorReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientBillRelateLabReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientBillRelateLabReport.Designer.cs">
+      <DependentUpon>PatientBillRelateLabReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientBillRelateTreamtentReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientBillRelateTreamtentReport.Designer.cs">
+      <DependentUpon>PatientBillRelateTreamtentReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientTreatment_billHis.aspx.cs">
+      <DependentUpon>PatientTreatment_billHis.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientTreatment_billHis.aspx.designer.cs">
+      <DependentUpon>PatientTreatment_billHis.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientTreatment_billHisReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Doctors\reports\PatientTreatment_billHisReport.Designer.cs">
+      <DependentUpon>PatientTreatment_billHisReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\reports\TreatPlan.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Doctors\reports\TreatPlan.Designer.cs">
+      <DependentUpon>TreatPlan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\Techevaluation.aspx.cs">
+      <DependentUpon>Techevaluation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\Techevaluation.aspx.designer.cs">
+      <DependentUpon>Techevaluation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\TreatmentList.aspx.cs">
+      <DependentUpon>TreatmentList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\TreatmentList.aspx.designer.cs">
+      <DependentUpon>TreatmentList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\TreatmentPlan.aspx.cs">
+      <DependentUpon>TreatmentPlan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\TreatmentPlan.aspx.designer.cs">
+      <DependentUpon>TreatmentPlan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\TServiceRendered.aspx.cs">
+      <DependentUpon>TServiceRendered.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\TServiceRendered.aspx.designer.cs">
+      <DependentUpon>TServiceRendered.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Doctors\UserNameForComm.aspx.cs">
+      <DependentUpon>UserNameForComm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Doctors\UserNameForComm.aspx.designer.cs">
+      <DependentUpon>UserNameForComm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Lab\LabModel.aspx.cs">
+      <DependentUpon>LabModel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab\LabModel.aspx.designer.cs">
+      <DependentUpon>LabModel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab\LabRequestsDoctots.aspx.cs">
+      <DependentUpon>LabRequestsDoctots.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab\LabRequestsDoctots.aspx.designer.cs">
+      <DependentUpon>LabRequestsDoctots.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab\PhotoLab.aspx.cs">
+      <DependentUpon>PhotoLab.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab\PhotoLab.aspx.designer.cs">
+      <DependentUpon>PhotoLab.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab\PrintReadyTryFilter.aspx.cs">
+      <DependentUpon>PrintReadyTryFilter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Lab\PrintReadyTryFilter.aspx.designer.cs">
+      <DependentUpon>PrintReadyTryFilter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Lab\PrintReadyTryReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Lab\PrintReadyTryReport.Designer.cs">
+      <DependentUpon>PrintReadyTryReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\DoctorSchedule.aspx.cs">
+      <DependentUpon>DoctorSchedule.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\DoctorSchedule.aspx.designer.cs">
+      <DependentUpon>DoctorSchedule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\ManagerModel.aspx.cs">
+      <DependentUpon>ManagerModel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\ManagerModel.aspx.designer.cs">
+      <DependentUpon>ManagerModel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\ModifyS_chedule.aspx.cs">
+      <DependentUpon>ModifyS_chedule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\ModifyS_chedule.aspx.designer.cs">
+      <DependentUpon>ModifyS_chedule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\M_Bill_control.aspx.cs">
+      <DependentUpon>M_Bill_control.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\M_Bill_control.aspx.designer.cs">
+      <DependentUpon>M_Bill_control.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\NewCollecdMoneyReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\NewCollecdMoneyReport.Designer.cs">
+      <DependentUpon>NewCollecdMoneyReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\NewCollectedMoney.aspx.cs">
+      <DependentUpon>NewCollectedMoney.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\NewCollectedMoney.aspx.designer.cs">
+      <DependentUpon>NewCollectedMoney.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\NewSales.aspx.cs">
+      <DependentUpon>NewSales.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\NewSales.aspx.designer.cs">
+      <DependentUpon>NewSales.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\NewSalesReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\NewSalesReport.Designer.cs">
+      <DependentUpon>NewSalesReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\Patientbirthday.aspx.cs">
+      <DependentUpon>Patientbirthday.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\Patientbirthday.aspx.designer.cs">
+      <DependentUpon>Patientbirthday.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\PatientbirthdayReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\PatientbirthdayReport.Designer.cs">
+      <DependentUpon>PatientbirthdayReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\PatientOrtho.aspx.cs">
+      <DependentUpon>PatientOrtho.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\PatientOrtho.aspx.designer.cs">
+      <DependentUpon>PatientOrtho.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\reports\PatientOrthoReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Manager\reports\PatientOrthoReport1.Designer.cs">
+      <DependentUpon>PatientOrthoReport1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\ResetAdvancePatien.aspx.cs">
+      <DependentUpon>ResetAdvancePatien.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\ResetAdvancePatien.aspx.designer.cs">
+      <DependentUpon>ResetAdvancePatien.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PoPUP.Master.cs">
+      <DependentUpon>PoPUP.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PoPUP.Master.designer.cs">
+      <DependentUpon>PoPUP.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ReportViewer.aspx.cs">
+      <DependentUpon>ReportViewer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ReportViewer.aspx.designer.cs">
+      <DependentUpon>ReportViewer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Site1.Master.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site1.Master.designer.cs">
+      <DependentUpon>Site1.Master</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\LabCtrl1.ascx.cs">
+      <DependentUpon>LabCtrl1.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\LabCtrl1.ascx.designer.cs">
+      <DependentUpon>LabCtrl1.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\TPlanCtrl.ascx.cs">
+      <DependentUpon>TPlanCtrl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\TPlanCtrl.ascx.designer.cs">
+      <DependentUpon>TPlanCtrl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\TreatmentCtrl.ascx.cs">
+      <DependentUpon>TreatmentCtrl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\TreatmentCtrl.ascx.designer.cs">
+      <DependentUpon>TreatmentCtrl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\TreatmentCtrlFavorit.ascx.cs">
+      <DependentUpon>TreatmentCtrlFavorit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\TreatmentCtrlFavorit.ascx.designer.cs">
+      <DependentUpon>TreatmentCtrlFavorit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="WebHelper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DOCUMENTS\barcode\" />
+    <Folder Include="HR\" />
+    <Folder Include="labphoto\" />
+    <Folder Include="Markting\" />
+    <Folder Include="Setting\" />
+    <Folder Include="signaturePhotos\" />
+    <Folder Include="Voices\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Accounting\reports\CostForDocReport1.resx">
+      <DependentUpon>CostForDocReport1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\GeneralReports\DoctorCommissionReport.resx">
+      <DependentUpon>DoctorCommissionReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\GeneralReports\DoctorTotalIncomeReport.resx">
+      <DependentUpon>DoctorTotalIncomeReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\insuranceLitter1.resx">
+      <DependentUpon>insuranceLitter1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\insuranceLitter2.resx">
+      <DependentUpon>insuranceLitter2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\moneyReport\CollecdeMoneyReport1.resx">
+      <DependentUpon>CollecdeMoneyReport1.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\moneyReport\SALES_Report1.resx">
+      <DependentUpon>SALES_Report1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\moneyReport\salse_crcReport1.resx">
+      <DependentUpon>salse_crcReport1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\N_InsuranceDesrReport1.resx">
+      <DependentUpon>N_InsuranceDesrReport1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\reports\PatientReports\FreeOpenFileReport.resx">
+      <DependentUpon>FreeOpenFileReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\DoctorAppointmentsReport.resx">
+      <DependentUpon>DoctorAppointmentsReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\DoctorScheduleReport.resx">
+      <DependentUpon>DoctorScheduleReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\NewOpenFileReport.resx">
+      <DependentUpon>NewOpenFileReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\NewOpenFileWithApptReport.resx">
+      <DependentUpon>NewOpenFileWithApptReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\NewPatientReport.resx">
+      <DependentUpon>NewPatientReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\PatientHistoryReport.resx">
+      <DependentUpon>PatientHistoryReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\PatientStatisticsReport.resx">
+      <DependentUpon>PatientStatisticsReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\PrintOpFile.resx">
+      <DependentUpon>PrintOpFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\reports\Print_P_FileReport1.resx">
+      <DependentUpon>Print_P_FileReport1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\ADVANCE_INFO.resx">
+      <DependentUpon>ADVANCE_INFO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PatBillHist.resx">
+      <DependentUpon>PatBillHist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PatBillHistUnpaid.resx">
+      <DependentUpon>PatBillHistUnpaid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PrintAdvanceBill.resx">
+      <DependentUpon>PrintAdvanceBill.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PrintBillRequest.resx">
+      <DependentUpon>PrintBillRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PrintLabBill.resx">
+      <DependentUpon>PrintLabBill.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PrintRechargBill.resx">
+      <DependentUpon>PrintRechargBill.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PrintRequest.resx">
+      <DependentUpon>PrintRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PrintTreatBill.resx">
+      <DependentUpon>PrintTreatBill.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Reports\PrintTreatInsuranceBill.resx">
+      <DependentUpon>PrintTreatInsuranceBill.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Doctors\reports\BillCollectedMoneyForDoctorReport.resx">
+      <DependentUpon>BillCollectedMoneyForDoctorReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Doctors\reports\PatientBillRelateLabReport.resx">
+      <DependentUpon>PatientBillRelateLabReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Doctors\reports\PatientBillRelateTreamtentReport.resx">
+      <DependentUpon>PatientBillRelateTreamtentReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Doctors\reports\PatientTreatment_billHisReport.resx">
+      <DependentUpon>PatientTreatment_billHisReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Doctors\reports\TreatPlan.resx">
+      <DependentUpon>TreatPlan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Lab\PrintReadyTryReport.resx">
+      <DependentUpon>PrintReadyTryReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Manager\reports\NewCollecdMoneyReport.resx">
+      <DependentUpon>NewCollecdMoneyReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Manager\reports\NewSalesReport.resx">
+      <DependentUpon>NewSalesReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Manager\reports\PatientbirthdayReport.resx">
+      <DependentUpon>PatientbirthdayReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Manager\reports\PatientOrthoReport1.resx">
+      <DependentUpon>PatientOrthoReport1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>49764</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:57313/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ItemGroup>
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" Version="24.1.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

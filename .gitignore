@@ -1,0 +1,41 @@
+# Visual Studio / build output
+.vs/
+bin/
+obj/
+Debug/
+Release/
+*.user
+*.suo
+*.cache
+*.pdb
+*.dll
+*.exe
+
+# NuGet packages are restored from packages.config
+packages/
+
+# Local configuration and secrets
+Web.config.local
+*.secrets.config
+
+# Backups and generated scratch files
+*.bak
+*.tmp
+*.log
+
+# Patient documents and clinical media (never commit PHI)
+DOCUMENTS/
+labphoto/
+signaturePhotos/
+signatureT_Plan/
+Voices/
+
+# Local database/bootstrap binaries
+tools/localdb/*.dll
+tools/localdb/*.exe
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+

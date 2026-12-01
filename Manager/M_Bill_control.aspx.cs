@@ -1,0 +1,400 @@
+﻿using Oracle.ManagedDataAccess.Client;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Globalization;
+using System.Linq;
+using System.Web;
+using System.Web.Services;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace NEWDMS.Manager
+{
+    public partial class M_Bill_control : System.Web.UI.Page
+    {
+        public class FunBillCon
+        {
+            public string APPT_SEQ { get; set; }
+            public string BILL_DATE { get; set; }
+            public string PAY_DATE { get; set; }
+            public string TOTAL_PRICE { get; set; }
+            public string DISCOUNT_BILL { get; set; }
+            public string BILL_TYPE { get; set; }
+            public string PAID_DONE_BY { get; set; }
+            public string PAY_MODE { get; set; }
+            public string BRANCH_NO { get; set; }
+            public string KNET_RECIPT { get; set; }
+            public string IP_SEQ { get; set; }
+            public string PF_SEQ { get; set; }
+            public string rechNo { get; set; }
+            public string PARTIAL_PAY { get; set; }
+            public string LAB_REQUEST_NO { get; set; }
+
+        }
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        [WebMethod(true)]
+        public static dynamic GetAllPaymentTypes()
+        {
+            DataSet1TableAdapters.PAYMENT_TYPESTableAdapter da = new DataSet1TableAdapters.PAYMENT_TYPESTableAdapter();
+
+            var status = da.GetPayMode().Select(b => new
+            {
+                ID = b.CODE,
+                textvalue = b.NAME
+            });
+            return status;
+        }
+
+        [WebMethod(true)]
+        public static dynamic GetBranch()
+        {
+            DataSet1TableAdapters.BRANCHESTableAdapter da = new DataSet1TableAdapters.BRANCHESTableAdapter();
+
+            var BRANCH_NAMEById = da.GetAllBranche().Where(a => a.REAL_BRANCH == "Y").OrderBy(a => a.BRANCH_NO).Select(p => new
+            {
+                ID = p.BRANCH_NO,
+                BRANCHNAME = p.BRANCH_NAME,
+
+            });
+            return BRANCH_NAMEById;
+        }
+
+
+        [WebMethod(true)]
+        public static dynamic GetAllInsCompany()
+        {
+            DataSet1TableAdapters.INSURANCE_PROCEDURETableAdapter da = new DataSet1TableAdapters.INSURANCE_PROCEDURETableAdapter();
+
+            var status = da.GetAllInsuranceProcedure().Where(a => a.REAL_INSURANCE == "Y").Select(b => new
+            {
+                ID = b.IP_SEQ,
+                name_en = b.IP_COMPANY_NAME,
+
+            });
+            return status;
+        }
+
+
+
+        [WebMethod(true)]
+        public static dynamic GetBillControl(int BillNo)
+        {
+            ConnectionStringSettings connectionStringSettings = ConfigurationManager.ConnectionStrings["OracleDbContext"];
+            OracleConnection conn = new OracleConnection();
+            conn.ConnectionString = connectionStringSettings.ConnectionString;
+
+
+            DataSet ds = new DataSet();
+            OracleCommand cmd = new OracleCommand();
+            OracleDataAdapter adap = new OracleDataAdapter(cmd);
+            cmd.Connection = conn; //database connection
+            cmd.CommandText = "SP_BILLCONTROL"; //  Stored procedure name
+            cmd.CommandType = CommandType.StoredProcedure; // set it to stored proc
+            cmd.Parameters.Add("P_BILLNO", OracleDbType.Int32).Value = BillNo;
+            cmd.Parameters.Add("A_CL", OracleDbType.RefCursor).Direction = ParameterDirection.Output;
+            adap.Fill(ds);
+
+            List<FunBillCon> vp = new List<FunBillCon>();
+
+            foreach (DataRow dr in ds.Tables[0].Rows)
+            {
+                FunBillCon v = new FunBillCon();
+                v.APPT_SEQ = dr["APPT_SEQ"].ToString();
+                v.BILL_DATE = Convert.ToDateTime(dr["BILL_DATE"]).ToString("dd/MM/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
+                v.PAY_DATE = dr["PAY_DATE"].ToString() == "" ? "" : Convert.ToDateTime(dr["PAY_DATE"]).ToString("dd/MM/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
+                v.TOTAL_PRICE = dr["TOTAL_PRICE"].ToString();
+                v.DISCOUNT_BILL = dr["DISCOUNT_BILL"].ToString();
+                v.BILL_TYPE = dr["BILL_TYPE"].ToString();
+                v.PAID_DONE_BY = dr["PAID_DONE_BY"].ToString();
+                v.PAY_MODE = dr["PAY_MODE"].ToString();
+                v.BRANCH_NO = dr["BRANCH_NO"].ToString();
+                v.KNET_RECIPT = dr["KNET_RECIPT"].ToString();
+                v.IP_SEQ = dr["IP_SEQ"].ToString();
+                v.PF_SEQ = dr["PF_SEQ"].ToString();
+                v.rechNo = dr["PAAR_SEQ"].ToString();
+                v.PARTIAL_PAY = dr["PARTIAL_PAY"].ToString();
+                v.LAB_REQUEST_NO = dr["LAB_REQUEST_NO"].ToString();
+                vp.Add(v);
+
+
+            }
+
+
+
+            return vp;
+
+
+        }
+
+
+        [WebMethod(true)]
+        public static void SaveUpdate(int BILLNO, string BillDate, int PFSEQ, decimal BillAmount, string PayDate, string paymode, string insurance, string reciptno, string branch, string APPtSerial)
+        {
+
+            ConnectionStringSettings connectionStringSettings = ConfigurationManager.ConnectionStrings["OracleDbContext"];
+            OracleConnection conn = new OracleConnection();
+            conn.ConnectionString = connectionStringSettings.ConnectionString;
+
+            try
+            {
+                conn.Open();
+
+                if (paymode == "FREE")
+                {
+
+                    var myDateTime = DateTime.Now.ToString("MM/dd/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
+                    OracleCommand UpdateFree = new OracleCommand("UPDATE BILL SET PAID_DONE='Y',PAID_DONE_BY='" + HttpContext.Current.Session["Uname"].ToString() + "', BILL_DATE=to_date('" + BillDate + "', 'DD/MM/YYYY hh:mi:ss am'),BRANCH_NO='" + branch + "' , PAY_MODE= '" + paymode + "',PAY_DATE= to_date('" + myDateTime + "', 'MM/DD/YYYY hh:mi:ss am'),KNET_RECIPT='" + reciptno + "',TOTAL_PRICE=0  WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                    UpdateFree.Connection = conn;
+                    UpdateFree.CommandType = CommandType.Text;
+                    UpdateFree.ExecuteNonQuery();
+                }
+                else
+                {
+
+                    if (paymode == "ACT")
+                    {
+                        DataSet1TableAdapters.QueriesTableAdapter Qu = new DataSet1TableAdapters.QueriesTableAdapter();
+                        var Balance = Qu.GetPatientBalanceAccount(PFSEQ).ToString();
+                        var CONSUMED = Qu.GetPatientCONSUMEDAccount(PFSEQ).ToString();
+
+                        var UpdateBalance = decimal.Parse(Balance) - BillAmount;
+                        var colledCONSUMED = decimal.Parse(CONSUMED) + BillAmount;
+
+                        OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED='" + colledCONSUMED + "', ACCOUNT_BALANCE='" + UpdateBalance + "'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);
+                        UpdateAccount.Connection = conn;
+                        UpdateAccount.CommandType = CommandType.Text;
+                        UpdateAccount.ExecuteNonQuery();
+                    }
+
+                    OracleCommand UpdateBranch = new OracleCommand("UPDATE BILL SET BILL_DATE=to_date('" + BillDate + "', 'DD/MM/YYYY hh:mi:ss am'),BRANCH_NO='" + branch + "' , PAY_MODE= '" + paymode + "',KNET_RECIPT='" + reciptno + "',PAY_DATE= to_date('" + PayDate + "', 'DD/MM/YYYY hh:mi:ss am')  WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                    UpdateBranch.Connection = conn;
+                    UpdateBranch.CommandType = CommandType.Text;
+                    UpdateBranch.ExecuteNonQuery();
+
+
+                    OracleCommand UpdateAPPT = new OracleCommand("UPDATE APPOINTMENT SET  IP_SEQ = '" + insurance + "'  WHERE APPT_SEQ = '" + APPtSerial + "'  ", conn);
+                    UpdateAPPT.Connection = conn;
+                    UpdateAPPT.CommandType = CommandType.Text;
+                    UpdateAPPT.ExecuteNonQuery();
+
+                }
+
+
+
+            }
+            catch (System.Data.ConstraintException ex)
+            {
+                Console.WriteLine("Exception of type {0} occurred.", ex.GetType());
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+
+        [WebMethod(true)]
+        public static void SaveUnpaid(int BILLNO, string BillType, int PFSEQ, decimal BillAmount, string rechNo, string PARTIAL_PAY, int APPtSerial, string paymode, int LAB_NO)
+        {
+
+            ConnectionStringSettings connectionStringSettings = ConfigurationManager.ConnectionStrings["OracleDbContext"];
+            OracleConnection conn = new OracleConnection();
+            conn.ConnectionString = connectionStringSettings.ConnectionString;
+
+            try
+            {
+                conn.Open();
+
+                if (BillType == "ADVANCE")
+                {
+
+
+                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET PAID_DONE='N'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);
+                    UpdateAccount.Connection = conn;
+                    UpdateAccount.CommandType = CommandType.Text;
+                    UpdateAccount.ExecuteNonQuery();
+
+
+                }
+
+                if (BillType == "RECHARGES")
+                {
+
+                    DataSet1TableAdapters.QueriesTableAdapter Qu = new DataSet1TableAdapters.QueriesTableAdapter();
+                    var Balance = Qu.GetPatientBalanceAccount(PFSEQ).ToString();
+                    var CONSUMED = Qu.GetPatientCONSUMEDAccount(PFSEQ).ToString();
+                    var colled = decimal.Parse(Balance) - BillAmount;
+
+                    OracleCommand Recharge = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT_RECH SET PAID_DONE='N'  WHERE PAAR_SEQ = '" + rechNo + "'  ", conn);
+                    Recharge.Connection = conn;
+                    Recharge.CommandType = CommandType.Text;
+                    Recharge.ExecuteNonQuery();
+
+
+                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_BALANCE ='" + colled + "'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);
+                    UpdateAccount.Connection = conn;
+                    UpdateAccount.CommandType = CommandType.Text;
+                    UpdateAccount.ExecuteNonQuery();
+
+
+                }
+
+                if (paymode == "ACT")
+                {
+
+                    DataSet1TableAdapters.QueriesTableAdapter Qu = new DataSet1TableAdapters.QueriesTableAdapter();
+                    var Balance = Qu.GetPatientBalanceAccount(PFSEQ).ToString();
+                    var CONSUMED = Qu.GetPatientCONSUMEDAccount(PFSEQ).ToString();
+
+                    var UpdateBalance = decimal.Parse(Balance) + BillAmount;
+                    var colledCONSUMED = decimal.Parse(CONSUMED) - BillAmount;
+
+                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED='" + colledCONSUMED + "', ACCOUNT_BALANCE='" + UpdateBalance + "'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);
+                    UpdateAccount.Connection = conn;
+                    UpdateAccount.CommandType = CommandType.Text;
+                    UpdateAccount.ExecuteNonQuery();
+
+
+
+                }
+
+                if (PARTIAL_PAY == "Y")
+                {
+                    DataSet1TableAdapters.QueriesTableAdapter Qu = new DataSet1TableAdapters.QueriesTableAdapter();
+
+
+                    if (BillType == "TREATMENT")
+                    {
+
+                        var AmountUnpaidCount = Qu.getCountOfApptBill(APPtSerial).ToString();
+
+                        if (AmountUnpaidCount == "0") {
+                            OracleCommand UpdateFinals = new OracleCommand("UPDATE BILL SET PAID_DONE='N',PAID_DONE_BY='',TOTAL_PRICE='"+ BillAmount + "', PAY_MODE= '',KNET_RECIPT='', PAY_DATE= to_date('','DD/MM/YYYY hh:mi:ss am')  WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                            UpdateFinals.Connection = conn;
+                            UpdateFinals.CommandType = CommandType.Text;
+                            UpdateFinals.ExecuteNonQuery();
+                            return;
+                        }
+                        else { 
+
+                        var AmountUnpaid = Qu.GetUnpaidTotalAmount(APPtSerial).ToString();
+                        // var check_AmountUnpaid = AmountUnpaid == "" ? "0" : AmountUnpaid;
+                        var Unpaid_colled = decimal.Parse(AmountUnpaid) + BillAmount;
+
+
+                        OracleCommand UpdateBranch = new OracleCommand("UPDATE BILL SET TOTAL_PRICE='" + Unpaid_colled + "'  WHERE APPT_SEQ = '" + APPtSerial + "' AND PAID_DONE ='N'  ", conn);
+                        UpdateBranch.Connection = conn;
+                        UpdateBranch.CommandType = CommandType.Text;
+                        UpdateBranch.ExecuteNonQuery();
+
+                        OracleCommand DeleteBills = new OracleCommand("DELETE FROM BILL WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                        DeleteBills.Connection = conn;
+                        DeleteBills.CommandType = CommandType.Text;
+                        DeleteBills.ExecuteNonQuery();
+                        }
+
+                    }
+                    else if (BillType == "LAB")
+                    {
+                        var AmountUnpaidCount = Qu.getCountOfApptBill(APPtSerial).ToString();
+
+                        if (AmountUnpaidCount == "0")
+                        {
+                            OracleCommand UpdateFinals = new OracleCommand("UPDATE BILL SET PAID_DONE='N',PAID_DONE_BY='',TOTAL_PRICE='" + BillAmount + "', PAY_MODE= '',KNET_RECIPT='', PAY_DATE= to_date('','DD/MM/YYYY hh:mi:ss am')  WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                            UpdateFinals.Connection = conn;
+                            UpdateFinals.CommandType = CommandType.Text;
+                            UpdateFinals.ExecuteNonQuery();
+                            return;
+                        }
+                        else
+                        {
+
+                            var LabAmountUnpaid = Qu.GetUnpaidTotalLabAmount(LAB_NO).ToString();
+                            var Unpaid_colledLab = decimal.Parse(LabAmountUnpaid) + BillAmount;
+
+                            OracleCommand UpdateBranch = new OracleCommand("UPDATE BILL SET TOTAL_PRICE='" + Unpaid_colledLab + "'  WHERE LAB_REQUEST_NO = '" + LAB_NO + "' AND PAID_DONE ='N'  ", conn);
+                            UpdateBranch.Connection = conn;
+                            UpdateBranch.CommandType = CommandType.Text;
+                            UpdateBranch.ExecuteNonQuery();
+
+                            OracleCommand DeleteBills = new OracleCommand("DELETE FROM BILL WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                            DeleteBills.Connection = conn;
+                            DeleteBills.CommandType = CommandType.Text;
+                            DeleteBills.ExecuteNonQuery();
+
+                        }
+
+                    }
+
+
+                }
+
+
+                OracleCommand UpdateFinal = new OracleCommand("UPDATE BILL SET PAID_DONE='N',PAID_DONE_BY='',TOTAL_PRICE='', PAY_MODE= '',KNET_RECIPT='', PAY_DATE= to_date('','DD/MM/YYYY hh:mi:ss am')  WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                UpdateFinal.Connection = conn;
+                UpdateFinal.CommandType = CommandType.Text;
+                UpdateFinal.ExecuteNonQuery();
+
+
+
+            }
+            catch (System.Data.ConstraintException ex)
+            {
+                Console.WriteLine("Exception of type {0} occurred.", ex.GetType());
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+
+
+
+
+        [WebMethod(true)]
+        public static void SaveDelete(int BILLNO, string DeletedReason)
+        {
+
+            ConnectionStringSettings connectionStringSettings = ConfigurationManager.ConnectionStrings["OracleDbContext"];
+            OracleConnection conn = new OracleConnection();
+            conn.ConnectionString = connectionStringSettings.ConnectionString;
+
+            try
+            {
+                conn.Open();
+
+                var myDateTime = DateTime.Now.ToString("MM/dd/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
+                OracleCommand UpdateBranch = new OracleCommand("UPDATE BILL SET  DELETED_DATE= to_date('" + myDateTime + "','MM/DD/YYYY hh:mi:ss am'),DELETED_BY = '" + HttpContext.Current.Session["Uname"].ToString() + "',DELETED_REASON = '" + DeletedReason + "',DELETED_SCREEN='Bill Control'   WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                UpdateBranch.Connection = conn;
+                UpdateBranch.CommandType = CommandType.Text;
+                UpdateBranch.ExecuteNonQuery();
+
+
+                OracleCommand DeleteBills = new OracleCommand("DELETE FROM BILL WHERE BILL_NO = '" + BILLNO + "'  ", conn);
+                DeleteBills.Connection = conn;
+                DeleteBills.CommandType = CommandType.Text;
+                DeleteBills.ExecuteNonQuery();
+
+
+            }
+            catch (System.Data.ConstraintException ex)
+            {
+                Console.WriteLine("Exception of type {0} occurred.", ex.GetType());
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+
+
+    }
+}

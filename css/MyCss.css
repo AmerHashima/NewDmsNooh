@@ -1,0 +1,42 @@
+﻿/*.modal {
+    display: none;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    background-color: black;
+    z-index: 99999999;
+    opacity: 0.8;
+    filter: alpha(opacity=60);
+    -moz-opacity: 0.8;
+    min-height: 100%;
+    width: 120% !important;
+}*/
+
+#divImage {
+    display: none;
+    z-index: 999999999999;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: White;
+    height: 550px;
+    width: 610px;
+    padding: 3px;
+    border: solid 1px black;
+}
+
+.dlTable {
+    border: double 1px #D9D9D9;
+    width: 200px;
+    text-align: left;
+}
+
+.alignleft
+{
+    text-align: left !important;
+}
+
+.alignright
+{
+    text-align: right !important;
+}

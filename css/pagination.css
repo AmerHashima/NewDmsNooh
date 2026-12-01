@@ -1,0 +1,71 @@
+﻿/*.pagination
+{
+    margin-bottom: 15px;
+    margin-top: 15px;
+    text-align: center;
+}
+.pagination a
+{
+    background: -moz-linear-gradient(center top , #F9F9F9 0pt, #E5E5E5 100%) repeat scroll 0 0 transparent;
+    border: 1px solid #AAAAAA;
+    border-radius: 2px 2px 2px 2px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 -1px 0 rgba(255, 255, 255, 0.3) inset;
+    color: #333333;
+    cursor: pointer;
+    display: inline-block;
+    font: 700 11px Helvetica,Arial,sans-serif;
+    margin: 0 2px;
+    padding: 5px 9px;
+    text-decoration: none;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.pagination a:hover
+{
+    background: none repeat scroll 0 0 #F5F5F5;
+    border-color: #888888;
+    color: #333333;
+}
+.pagination.green_pag a:hover, .pagination.green_pag a.current:hover, .pagination.green_pag a.current
+{
+    background: none repeat scroll 0 0 #87BA4C !important;
+    border-color: #4E7521;
+    color: #FFFFFF;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+.pagination.blue_pag a:hover, .pagination.blue_pag a.current:hover, .pagination.blue_pag a.current
+{
+    background: none repeat scroll 0 0 #649FD8;
+    border-color: #0076A9;
+    color: #FFFFFF;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+.pagination.black_pag a:hover, .pagination.black_pag a.current:hover, .pagination.black_pag a.current
+{
+    background: none repeat scroll 0 0 #394148;
+    border-color: #21272D;
+    color: #FFFFFF;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+.pagination.green_pag a:hover, .pagination.blue_pag a:hover, .pagination.black_pag a:hover, .pagination.green_pag a.current, .pagination.blue_pag a.current, .pagination.black_pag a.current
+{
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 -1px 0 rgba(255, 255, 255, 0.1) inset;
+}
+.pagination a.disabled, .pagination a.disabled:hover
+{
+    background: none repeat scroll 0 0 #EEEEEE;
+    border-color: #CCCCCC;
+    color: #AAAAAA;
+    cursor: default;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+.pagination a.current, .pagination a.current:hover
+{
+    background: none repeat scroll 0 0 #F9F9F9;
+    border-color: #777777;
+    color: #333333;
+    cursor: default;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+    */
