@@ -145,6 +145,40 @@ namespace NEWDMS.Manager
             {
                 conn.Open();
 
+                string oldPaymode = string.Empty;
+                decimal oldBillAmount = 0;
+
+                OracleCommand GetOldBill = new OracleCommand("SELECT PAY_MODE, NVL(TOTAL_PRICE, 0) FROM BILL WHERE BILL_NO = :BILLNO", conn);
+                GetOldBill.Parameters.Add("BILLNO", OracleDbType.Int32).Value = BILLNO;
+
+                using (OracleDataReader reader = GetOldBill.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        oldPaymode = reader.IsDBNull(0) ? string.Empty : reader.GetString(0);
+                        oldBillAmount = reader.IsDBNull(1) ? 0 : Convert.ToDecimal(reader.GetValue(1));
+                    }
+                }
+
+                decimal actAmountDifference = 0;
+
+                if (oldPaymode != "ACT" && paymode == "ACT")
+                {
+                    actAmountDifference = BillAmount;
+                }
+                else if (oldPaymode == "ACT" && paymode != "ACT")
+                {
+                    actAmountDifference = -oldBillAmount;
+                }
+
+                if (actAmountDifference != 0)
+                {
+                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED = ACCOUNT_CONSUMED + :AMOUNT_DIFFERENCE, ACCOUNT_BALANCE = ACCOUNT_BALANCE - :AMOUNT_DIFFERENCE WHERE PF_SEQ = :PFSEQ", conn);
+                    UpdateAccount.Parameters.Add("AMOUNT_DIFFERENCE", OracleDbType.Decimal).Value = actAmountDifference;
+                    UpdateAccount.Parameters.Add("PFSEQ", OracleDbType.Int32).Value = PFSEQ;
+                    UpdateAccount.ExecuteNonQuery();
+                }
+
                 if (paymode == "FREE")
                 {
 
@@ -156,21 +190,6 @@ namespace NEWDMS.Manager
                 }
                 else
                 {
-
-                    if (paymode == "ACT")
-                    {
-                        DataSet1TableAdapters.QueriesTableAdapter Qu = new DataSet1TableAdapters.QueriesTableAdapter();
-                        var Balance = Qu.GetPatientBalanceAccount(PFSEQ).ToString();
-                        var CONSUMED = Qu.GetPatientCONSUMEDAccount(PFSEQ).ToString();
-
-                        var UpdateBalance = decimal.Parse(Balance) - BillAmount;
-                        var colledCONSUMED = decimal.Parse(CONSUMED) + BillAmount;
-
-                        OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED='" + colledCONSUMED + "', ACCOUNT_BALANCE='" + UpdateBalance + "'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);
-                        UpdateAccount.Connection = conn;
-                        UpdateAccount.CommandType = CommandType.Text;
-                        UpdateAccount.ExecuteNonQuery();
-                    }
 
                     OracleCommand UpdateBranch = new OracleCommand("UPDATE BILL SET BILL_DATE=to_date('" + BillDate + "', 'DD/MM/YYYY hh:mi:ss am'),BRANCH_NO='" + branch + "' , PAY_MODE= '" + paymode + "',KNET_RECIPT='" + reciptno + "',PAY_DATE= to_date('" + PayDate + "', 'DD/MM/YYYY hh:mi:ss am')  WHERE BILL_NO = '" + BILLNO + "'  ", conn);
                     UpdateBranch.Connection = conn;
