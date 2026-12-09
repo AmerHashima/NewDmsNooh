@@ -35,7 +35,7 @@ namespace NEWDMS.Accounting.reports
 
 
         [WebMethod(true)]
-        public static dynamic DoctorCost(int ddlBranch)
+        public static dynamic DoctorCost(int[] ddlBranches)
         {
 
 
@@ -43,30 +43,38 @@ namespace NEWDMS.Accounting.reports
             OracleConnection conn = new OracleConnection();
             conn.ConnectionString = connectionStringSettings.ConnectionString;
 
-            DataSet ds = new DataSet();
-            OracleCommand cmd = new OracleCommand();
-            OracleDataAdapter adap = new OracleDataAdapter(cmd);
-            cmd.Connection = conn; //database connection
-            cmd.CommandText = "SP_getDoctors"; //  Stored procedure name
-            cmd.CommandType = CommandType.StoredProcedure; // set it to stored proc
-            cmd.Parameters.Add("P_Branch", OracleDbType.Int32).Value = ddlBranch;
-            cmd.Parameters.Add("CL", OracleDbType.RefCursor).Direction = ParameterDirection.Output;
-            adap.Fill(ds);
-
             List<FunGetDoctor> vp = new List<FunGetDoctor>();
+            int[] branches = ddlBranches == null || ddlBranches.Length == 0 || ddlBranches.Contains(-1)
+                ? new[] { -1 }
+                : ddlBranches.Distinct().ToArray();
 
-            foreach (DataRow dr in ds.Tables[0].Rows)
+            foreach (int branch in branches)
             {
-                FunGetDoctor v = new FunGetDoctor();
-                v.EMP_NAME_AR = dr["EMP_NAME"].ToString();
-                v.EMP_ID = dr["EMP_ID"].ToString();
+                DataSet ds = new DataSet();
+                OracleCommand cmd = new OracleCommand("SP_getDoctors", conn);
+                OracleDataAdapter adap = new OracleDataAdapter(cmd);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("P_Branch", OracleDbType.Int32).Value = branch;
+                cmd.Parameters.Add("CL", OracleDbType.RefCursor).Direction = ParameterDirection.Output;
+                adap.Fill(ds);
 
-                vp.Add(v);
+                if (ds.Tables.Count == 0)
+                {
+                    continue;
+                }
+
+                foreach (DataRow dr in ds.Tables[0].Rows)
+                {
+                    vp.Add(new FunGetDoctor
+                    {
+                        EMP_NAME_AR = dr["EMP_NAME"].ToString(),
+                        EMP_ID = dr["EMP_ID"].ToString()
+                    });
+                }
             }
 
 
-
-            return vp;
+            return vp.GroupBy(d => d.EMP_ID).Select(g => g.First()).OrderBy(d => d.EMP_NAME_AR).ToList();
 
 
         }

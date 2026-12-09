@@ -66,7 +66,7 @@ namespace NEWDMS.Accounting.reports
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlBranch;
+        protected global::System.Web.UI.WebControls.ListBox ddlBranch;
 
         /// <summary>
         /// Label5 control.
@@ -84,6 +84,6 @@ namespace NEWDMS.Accounting.reports
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList select_Doctor;
+        protected global::System.Web.UI.WebControls.ListBox select_Doctor;
     }
 }

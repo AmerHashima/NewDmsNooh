@@ -4,6 +4,7 @@ using DevExpress.XtraReports.Web;
 using Oracle.ManagedDataAccess.Client;
 using System;
 using System.Configuration;
+using System.Data;
 using System.Web;
 using System.Web.UI.WebControls;
 
@@ -1056,13 +1057,18 @@ namespace NEWDMS
                     string BranchID = Request.QueryString["Branch"].ToString();
                     string DocID = Request.QueryString["Doc"].ToString();
 
-                    Object Cl = "";
-                    DataSet1TableAdapters.QueriesTableAdapter da = new DataSet1TableAdapters.QueriesTableAdapter();
-                    DataSetForReportsTableAdapters.RE_DOCTOR_COSTTableAdapter Da = new DataSetForReportsTableAdapters.RE_DOCTOR_COSTTableAdapter();
-
-                    Da.Connection = conn;
                     DataSetForReports.RE_DOCTOR_COSTDataTable dt = new DataSetForReports.RE_DOCTOR_COSTDataTable();
-                    Da.Fill(dt ,FDate, TDate, int.Parse(BranchID), int.Parse(DocID), out Cl);
+                    using (OracleCommand cmd = new OracleCommand("DMS.RE_DOCTOR_COST", conn))
+                    using (OracleDataAdapter adapter = new OracleDataAdapter(cmd))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.Add("A_FROM", OracleDbType.Varchar2).Value = FDate;
+                        cmd.Parameters.Add("A_TO", OracleDbType.Varchar2).Value = TDate;
+                        cmd.Parameters.Add("A_BRANCH", OracleDbType.Varchar2).Value = BranchID;
+                        cmd.Parameters.Add("A_DOCID", OracleDbType.Varchar2).Value = DocID;
+                        cmd.Parameters.Add("A_CL", OracleDbType.RefCursor).Direction = ParameterDirection.Output;
+                        adapter.Fill(dt);
+                    }
 
                     Accounting.reports.CostForDocReport1 _Report = new Accounting.reports.CostForDocReport1();
 
