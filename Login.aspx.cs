@@ -42,34 +42,46 @@ namespace NEWDMS
             string passstr = passwordTextBox.Text.ToLower();
             string uid = usernameTextBox.Text;
 
+            var item = ds.GetAllUsers().FirstOrDefault(a => a.USER_ID == uid);
+            if (item == null)
+            {
+                Response.Write("<script>alert('Wrong Username OR Password');</script>");
+                usernameTextBox.Text = "";
+                passwordTextBox.Text = "";
+                return;
+            }
 
-            var CheckIfPassEmpty = ds.GetAllUsers().Where(a => a.USER_ID == usernameTextBox.Text).SingleOrDefault().PASSWORD;
-
-
-            if (CheckIfPassEmpty == string.Empty)
+            bool passwordIsEmpty = item.IsPASSWORDNull() || string.IsNullOrEmpty(item.PASSWORD);
+            if (passwordIsEmpty)
             {
                 try
                 {
-
                     conn.Open();
-                    OracleCommand UPDATE = new OracleCommand("UPDATE USER_NAMES  SET  PASSWORD = '" + passstr + "'  WHERE USER_ID = '" + uid + "'  ", conn);
-                    UPDATE.Connection = conn;
-                    UPDATE.CommandType = CommandType.Text;
-                    UPDATE.ExecuteNonQuery();
-                }
-                catch (System.Data.ConstraintException ex)
-                {
-                    Console.WriteLine("Exception of type {0} occurred.", ex.GetType());
+                    using (OracleCommand update = new OracleCommand(
+                        "UPDATE USER_NAMES SET PASSWORD = :PASSWORD WHERE USER_ID = :USER_ID", conn))
+                    {
+                        update.BindByName = true;
+                        update.Parameters.Add("PASSWORD", OracleDbType.Varchar2).Value = passstr;
+                        update.Parameters.Add("USER_ID", OracleDbType.Varchar2).Value = uid;
+                        update.ExecuteNonQuery();
+                    }
                 }
                 finally
                 {
-                    conn.Close();
+                    if (conn.State == ConnectionState.Open)
+                        conn.Close();
                 }
-
             }
 
 
-            var item = ds.GetAllUsers().Where(a => a.USER_ID == usernameTextBox.Text).FirstOrDefault();
+            var SecUSer = da.Check_Login(uid, passstr);
+            if (SecUSer == null)
+            {
+                Response.Write("<script>alert('Wrong Username OR Password');</script>");
+                usernameTextBox.Text = "";
+                passwordTextBox.Text = "";
+                return;
+            }
 
             DataSet dss = new DataSet();
             OracleCommand cmd = new OracleCommand();
@@ -81,16 +93,12 @@ namespace NEWDMS
             cmd.Parameters.Add("CL", OracleDbType.RefCursor).Direction = ParameterDirection.Output;
             adap.Fill(dss);
 
-
-            var SecUSer = da.Check_Login(usernameTextBox.Text,passwordTextBox.Text.ToLower());
-
-            if (SecUSer == null)
+            if (dss.Tables.Count == 0 || dss.Tables[0].Rows.Count == 0)
             {
-                Response.Write("<script>alert('Mybe Have Wrong Username OR Password');</script>");
-                usernameTextBox.Text = "";
+                Response.Write("<script>alert('Employee data was not found for this user');</script>");
                 return;
             }
-            else
+
             {
 
                
@@ -102,7 +110,7 @@ namespace NEWDMS
 
                 Session["UserId"] = item.ID;
                 Session["Uname"] = item.USER_ID;
-                Session["pass"] = item.PASSWORD;
+                Session["pass"] = passstr;
                 Session["UserBranch"] = da.CheckUserBID(item.ID).ToString();
                 Session["UserBranchName"] = da.CheckUserBranch(item.ID).ToString();
                 Session["ALLBRANCH"] = dss.Tables[0].Rows[0]["ALL_BRANCHES"].ToString();
@@ -164,9 +172,15 @@ namespace NEWDMS
 
             Employeess objEmployee = new Employeess();
 
+            if (item == null)
+            {
+                objEmployee.BranchID = string.Empty;
+                objEmployee.BranchName = string.Empty;
+                return objEmployee;
+            }
 
-            objEmployee.BranchID = da.CheckUserBID(item.ID).ToString();
-            objEmployee.BranchName = da.CheckUserBranch(item.ID).ToString();
+            objEmployee.BranchID = Convert.ToString(da.CheckUserBID(item.ID));
+            objEmployee.BranchName = Convert.ToString(da.CheckUserBranch(item.ID));
 
             return objEmployee;
 

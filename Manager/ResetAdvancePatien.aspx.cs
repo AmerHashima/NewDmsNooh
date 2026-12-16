@@ -121,40 +121,79 @@ namespace NEWDMS.Manager
         [WebMethod(true)]
         public static void SaveInsert(int PAA_SEQ, int PF_SEQ, decimal BALANCE_BEFORE, decimal BALANCE_AFTER, string TRX_DATE)
         {
-
             ConnectionStringSettings connectionStringSettings = ConfigurationManager.ConnectionStrings["OracleDbContext"];
-            OracleConnection conn = new OracleConnection();
-            conn.ConnectionString = connectionStringSettings.ConnectionString;
+            decimal resetAmount = BALANCE_AFTER;
 
-            try
+            using (OracleConnection conn = new OracleConnection(connectionStringSettings.ConnectionString))
             {
                 conn.Open();
+                OracleTransaction transaction = conn.BeginTransaction();
 
+                try
+                {
+                    // Do not trust BALANCE_BEFORE sent by the browser. It may have
+                    // changed after the patient was loaded on the Reset screen.
+                    decimal currentBalance;
+                    using (OracleCommand getBalance = new OracleCommand(
+                        "SELECT ACCOUNT_BALANCE " +
+                        "FROM PATIENT_ADVANCE_ACCOUNT " +
+                        "WHERE PAA_SEQ = :PAA_SEQ AND PF_SEQ = :PF_SEQ " +
+                        "FOR UPDATE", conn))
+                    {
+                        getBalance.Transaction = transaction;
+                        getBalance.BindByName = true;
+                        getBalance.Parameters.Add("PAA_SEQ", OracleDbType.Int32).Value = PAA_SEQ;
+                        getBalance.Parameters.Add("PF_SEQ", OracleDbType.Int32).Value = PF_SEQ;
 
-                OracleCommand INSERTVisit1 = new OracleCommand("INSERT INTO ACCOUNT_INFO (PAA_SEQ,ACT_STATUS,PF_SEQ,TRX_TYPE,BALANCE_BEFORE,BALANCE_AFTER,TRX_BY,TRX_DATE) VALUES ('" + PAA_SEQ + "','C','"
-                    + PF_SEQ + "','RESET','"
-                    + BALANCE_BEFORE + "','"+ (BALANCE_BEFORE - BALANCE_AFTER) + "','"
-                    + HttpContext.Current.Session["Uname"].ToString() + "',to_date('" + TRX_DATE + "','DD/MM/YYYY HH:MI AM') )");
+                        object balanceValue = getBalance.ExecuteScalar();
+                        if (balanceValue == null || balanceValue == DBNull.Value)
+                            throw new InvalidOperationException("Advance account was not found.");
 
-                INSERTVisit1.Connection = conn;
-                INSERTVisit1.CommandType = CommandType.Text;
-                INSERTVisit1.ExecuteNonQuery();
+                        currentBalance = Convert.ToDecimal(balanceValue);
+                    }
 
+                    decimal newBalance = currentBalance - resetAmount;
 
-                OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_BALANCE='"+ (BALANCE_BEFORE - BALANCE_AFTER) + "' , ACCOUNT_UPDATED_BY='" + HttpContext.Current.Session["NAME_Emp"].ToString() + "'  WHERE PF_SEQ = '" + PF_SEQ + "'  ", conn);
-                UpdateAccount.Connection = conn;
-                UpdateAccount.CommandType = CommandType.Text;
-                UpdateAccount.ExecuteNonQuery();
+                    using (OracleCommand insertTransaction = new OracleCommand(
+                        "INSERT INTO ACCOUNT_INFO " +
+                        "(PAA_SEQ, ACT_STATUS, PF_SEQ, TRX_TYPE, BALANCE_BEFORE, BALANCE_AFTER, TRX_BY, TRX_DATE) " +
+                        "VALUES (:PAA_SEQ, 'C', :PF_SEQ, 'RESET', :BALANCE_BEFORE, :BALANCE_AFTER, :TRX_BY, SYSDATE)", conn))
+                    {
+                        insertTransaction.Transaction = transaction;
+                        insertTransaction.BindByName = true;
+                        insertTransaction.Parameters.Add("PAA_SEQ", OracleDbType.Int32).Value = PAA_SEQ;
+                        insertTransaction.Parameters.Add("PF_SEQ", OracleDbType.Int32).Value = PF_SEQ;
+                        insertTransaction.Parameters.Add("BALANCE_BEFORE", OracleDbType.Decimal).Value = currentBalance;
+                        insertTransaction.Parameters.Add("BALANCE_AFTER", OracleDbType.Decimal).Value = newBalance;
+                        insertTransaction.Parameters.Add("TRX_BY", OracleDbType.Varchar2).Value =
+                            Convert.ToString(HttpContext.Current.Session["Uname"]);
+                        insertTransaction.ExecuteNonQuery();
+                    }
 
+                    using (OracleCommand updateAccount = new OracleCommand(
+                        "UPDATE PATIENT_ADVANCE_ACCOUNT " +
+                        "SET ACCOUNT_BALANCE = :ACCOUNT_BALANCE, ACCOUNT_UPDATED_BY = :ACCOUNT_UPDATED_BY " +
+                        "WHERE PAA_SEQ = :PAA_SEQ AND PF_SEQ = :PF_SEQ", conn))
+                    {
+                        updateAccount.Transaction = transaction;
+                        updateAccount.BindByName = true;
+                        updateAccount.Parameters.Add("ACCOUNT_BALANCE", OracleDbType.Decimal).Value = newBalance;
+                        updateAccount.Parameters.Add("ACCOUNT_UPDATED_BY", OracleDbType.Varchar2).Value =
+                            Convert.ToString(HttpContext.Current.Session["NAME_Emp"]);
+                        updateAccount.Parameters.Add("PAA_SEQ", OracleDbType.Int32).Value = PAA_SEQ;
+                        updateAccount.Parameters.Add("PF_SEQ", OracleDbType.Int32).Value = PF_SEQ;
 
-            }
-            catch (System.Data.ConstraintException ex)
-            {
-                Console.WriteLine("Exception of type {0} occurred.", ex.GetType());
-            }
-            finally
-            {
-                conn.Close();
+                        if (updateAccount.ExecuteNonQuery() != 1)
+                            throw new InvalidOperationException("Advance account update failed.");
+                    }
+
+                    transaction.Commit();
+                }
+                catch
+                {
+                    transaction.Rollback();
+                    throw;
+                }
             }
         }
 
