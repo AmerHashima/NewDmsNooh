@@ -75,10 +75,28 @@
                 dataType: "json",
                 async: false,
                 success: function (data) {
+                    // Paying from the account needs an account whose advance bill was paid.
+                    if (!data.d || data.d.length == 0) {
+                        alert("لا يوجد حساب مقدم لهذا المريض، لا يمكن الدفع من الحساب");
+                        resetAccountPayMode();
+                        return;
+                    }
+                    if (data.d[0].PAID_DONE != "Y") {
+                        alert("لا يمكن الدفع من الحساب: فاتورة المقدم لم تُدفع بعد");
+                        resetAccountPayMode();
+                        return;
+                    }
                     $('#AdvanceBalance').val(parseFloat(data.d[0].ACCBALANCE).toFixed(3));
                     $('#PAA_SEQ').val(data.d[0].PAA_SEQ);
                 }
             });
+        }
+
+        function resetAccountPayMode() {
+            $('#AdvanceBalance').val('');
+            $('#PAA_SEQ').val('');
+            $("#select_Payment").val("0");
+            showpaymentDetails();
         }
 
         function GetAllPaymentTypes() {
@@ -235,8 +253,15 @@
                     }
 
                     opener.GetpatientsName(GetParameterByName('PFile'));
-                    
+
                     window.close();
+                },
+                error: function (xhr) {
+                    var message = xhr.responseJSON && xhr.responseJSON.Message
+                        ? xhr.responseJSON.Message
+                        : 'Payment failed';
+                    alert(message);
+                    $("#Btn_Pay").show();
                 }
             });
         }

@@ -53,6 +53,33 @@ namespace NEWDMS.Billing
             {
                 conn.Open();
 
+                // Paying from the advance account is allowed only when the advance
+                // itself was paid (account PAID_DONE = 'Y'); otherwise the bill would be
+                // paid from money that never reached the cashier. Checked before any change.
+                if (payment_method == "ACT")
+                {
+                    long paaSeq;
+                    string accountPaidDone = null;
+
+                    if (long.TryParse(PAASEQ, out paaSeq))
+                    {
+                        OracleCommand CheckAccount = new OracleCommand("SELECT NVL(PAID_DONE, 'N') FROM PATIENT_ADVANCE_ACCOUNT WHERE PAA_SEQ = :PAASEQ", conn);
+                        CheckAccount.BindByName = true;
+                        CheckAccount.Parameters.Add("PAASEQ", OracleDbType.Int64).Value = paaSeq;
+                        accountPaidDone = Convert.ToString(CheckAccount.ExecuteScalar());
+                    }
+
+                    if (string.IsNullOrEmpty(accountPaidDone))
+                    {
+                        throw new InvalidOperationException("لا يوجد حساب مقدم لهذا المريض، لا يمكن الدفع من الحساب");
+                    }
+
+                    if (accountPaidDone != "Y")
+                    {
+                        throw new InvalidOperationException("لا يمكن الدفع من الحساب: فاتورة المقدم لم تُدفع بعد");
+                    }
+                }
+
                 OracleCommand DeleteBills = new OracleCommand("DELETE FROM BILL WHERE PAID_DONE = 'Y' AND PAY_DATE IS NULL ", conn);
                 DeleteBills.Connection = conn;
                 DeleteBills.CommandType = CommandType.Text;
