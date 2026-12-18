@@ -296,16 +296,56 @@ namespace NEWDMS.Manager
 
                 }
 
-                if (paymode == "ACT")
+                // Advance-account refund, calculated from the bill itself:
+                // trigger UPDATE_BILL_PAY_ACTT deducts BILL.TOTAL_PRICE from account
+                // BILL.PAA_SEQ_PAY when PAA_SEQ_PAY is set, so a filled PAA_SEQ_PAY means
+                // "deducted and not refunded yet". Refund TOTAL_PRICE to that account and
+                // clear PAA_SEQ_PAY, so the refund can happen only once and paying the bill
+                // again from the account deducts again. ACCOUNT_INFO is not touched.
+                // The bill row is locked and everything runs in one transaction.
                 {
+                    OracleTransaction refundTrx = conn.BeginTransaction();
+                    try
+                    {
+                        long paaSeqPay = 0;
+                        decimal paidAmount = 0;
 
-                    // Return the bill amount to the advance account. NVL treats NULL
-                    // CONSUMED/BALANCE as 0 (decimal.Parse("") used to throw here).
-                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED = NVL(ACCOUNT_CONSUMED, 0) - :AMOUNT, ACCOUNT_BALANCE = NVL(ACCOUNT_BALANCE, 0) + :AMOUNT WHERE PF_SEQ = :PFSEQ", conn);
-                    UpdateAccount.BindByName = true;
-                    UpdateAccount.Parameters.Add("AMOUNT", OracleDbType.Decimal).Value = BillAmount;
-                    UpdateAccount.Parameters.Add("PFSEQ", OracleDbType.Int32).Value = PFSEQ;
-                    UpdateAccount.ExecuteNonQuery();
+                        OracleCommand GetBillAct = new OracleCommand("SELECT PAA_SEQ_PAY, NVL(TOTAL_PRICE, 0) FROM BILL WHERE BILL_NO = :BILLNO FOR UPDATE", conn);
+                        GetBillAct.BindByName = true;
+                        GetBillAct.Parameters.Add("BILLNO", OracleDbType.Int32).Value = BILLNO;
+                        using (OracleDataReader reader = GetBillAct.ExecuteReader())
+                        {
+                            if (reader.Read() && !reader.IsDBNull(0))
+                            {
+                                paaSeqPay = Convert.ToInt64(reader.GetValue(0));
+                                paidAmount = Convert.ToDecimal(reader.GetValue(1));
+                            }
+                        }
+
+                        if (paaSeqPay != 0)
+                        {
+                            OracleCommand RefundAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_BALANCE = NVL(ACCOUNT_BALANCE, 0) + :AMOUNT, ACCOUNT_CONSUMED = NVL(ACCOUNT_CONSUMED, 0) - :AMOUNT WHERE PAA_SEQ = :PAASEQ", conn);
+                            RefundAccount.BindByName = true;
+                            RefundAccount.Parameters.Add("AMOUNT", OracleDbType.Decimal).Value = paidAmount;
+                            RefundAccount.Parameters.Add("PAASEQ", OracleDbType.Int64).Value = paaSeqPay;
+                            if (RefundAccount.ExecuteNonQuery() != 1)
+                            {
+                                throw new InvalidOperationException("حساب المقدم الذي تم الدفع منه غير موجود، لا يمكن إلغاء دفع الفاتورة");
+                            }
+
+                            OracleCommand ClearPaaSeqPay = new OracleCommand("UPDATE BILL SET PAA_SEQ_PAY = NULL WHERE BILL_NO = :BILLNO", conn);
+                            ClearPaaSeqPay.BindByName = true;
+                            ClearPaaSeqPay.Parameters.Add("BILLNO", OracleDbType.Int32).Value = BILLNO;
+                            ClearPaaSeqPay.ExecuteNonQuery();
+                        }
+
+                        refundTrx.Commit();
+                    }
+                    catch
+                    {
+                        refundTrx.Rollback();
+                        throw;
+                    }
 
 
 
