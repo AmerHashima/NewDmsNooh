@@ -237,6 +237,36 @@ namespace NEWDMS.Manager
 
                 if (BillType == "ADVANCE")
                 {
+                    // Block un-paying the advance bill when bills were already paid from the
+                    // advance account (pay mode ACT) after the advance was paid.
+                    // Runs before any change, so nothing is updated when it is blocked.
+                    List<string> billsPaidFromAccount = new List<string>();
+
+                    OracleCommand CheckActBills = new OracleCommand(
+                        "SELECT b.BILL_NO FROM BILL b, BILL adv " +
+                        "WHERE adv.BILL_NO = :BILLNO " +
+                        "AND b.PF_SEQ = adv.PF_SEQ " +
+                        "AND b.BILL_NO <> adv.BILL_NO " +
+                        "AND b.PAY_MODE = 'ACT' AND b.PAID_DONE = 'Y' " +
+                        "AND (adv.PAY_DATE IS NULL OR b.PAY_DATE >= adv.PAY_DATE) " +
+                        "ORDER BY b.PAY_DATE, b.BILL_NO", conn);
+                    CheckActBills.BindByName = true;
+                    CheckActBills.Parameters.Add("BILLNO", OracleDbType.Int32).Value = BILLNO;
+
+                    using (OracleDataReader reader = CheckActBills.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            billsPaidFromAccount.Add(Convert.ToString(reader.GetValue(0)));
+                        }
+                    }
+
+                    if (billsPaidFromAccount.Count > 0)
+                    {
+                        throw new InvalidOperationException(
+                            "ممنوع إلغاء دفع فاتورة المقدم، تم دفع فواتير من الحساب بعدها: " +
+                            string.Join(", ", billsPaidFromAccount));
+                    }
 
 
                     OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET PAID_DONE='N'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);

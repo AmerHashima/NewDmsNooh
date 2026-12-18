@@ -216,6 +216,12 @@
                 success: function (data) {
                     alert('Unpaid Save Sucessfully');
                     clear();
+                },
+                error: function (xhr) {
+                    var message = xhr.responseJSON && xhr.responseJSON.Message
+                        ? xhr.responseJSON.Message
+                        : 'Unpaid failed';
+                    alert(message);
                 }
             });
 
