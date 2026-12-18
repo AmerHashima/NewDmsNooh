@@ -149,6 +149,7 @@ namespace NEWDMS.Manager
                 decimal oldBillAmount = 0;
 
                 OracleCommand GetOldBill = new OracleCommand("SELECT PAY_MODE, NVL(TOTAL_PRICE, 0) FROM BILL WHERE BILL_NO = :BILLNO", conn);
+                GetOldBill.BindByName = true;
                 GetOldBill.Parameters.Add("BILLNO", OracleDbType.Int32).Value = BILLNO;
 
                 using (OracleDataReader reader = GetOldBill.ExecuteReader())
@@ -173,10 +174,14 @@ namespace NEWDMS.Manager
 
                 if (actAmountDifference != 0)
                 {
-                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED = ACCOUNT_CONSUMED + :AMOUNT_DIFFERENCE, ACCOUNT_BALANCE = ACCOUNT_BALANCE - :AMOUNT_DIFFERENCE WHERE PF_SEQ = :PFSEQ", conn);
+                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED = NVL(ACCOUNT_CONSUMED, 0) + :AMOUNT_DIFFERENCE, ACCOUNT_BALANCE = NVL(ACCOUNT_BALANCE, 0) - :AMOUNT_DIFFERENCE WHERE PF_SEQ = :PFSEQ AND (:AMOUNT_DIFFERENCE <= 0 OR NVL(ACCOUNT_BALANCE, 0) >= :AMOUNT_DIFFERENCE)", conn);
+                    UpdateAccount.BindByName = true;
                     UpdateAccount.Parameters.Add("AMOUNT_DIFFERENCE", OracleDbType.Decimal).Value = actAmountDifference;
                     UpdateAccount.Parameters.Add("PFSEQ", OracleDbType.Int32).Value = PFSEQ;
-                    UpdateAccount.ExecuteNonQuery();
+                    if (UpdateAccount.ExecuteNonQuery() != 1)
+                    {
+                        throw new InvalidOperationException("Advance account balance is not enough.");
+                    }
                 }
 
                 if (paymode == "FREE")
@@ -245,20 +250,17 @@ namespace NEWDMS.Manager
                 if (BillType == "RECHARGES")
                 {
 
-                    DataSet1TableAdapters.QueriesTableAdapter Qu = new DataSet1TableAdapters.QueriesTableAdapter();
-                    var Balance = Qu.GetPatientBalanceAccount(PFSEQ).ToString();
-                    var CONSUMED = Qu.GetPatientCONSUMEDAccount(PFSEQ).ToString();
-                    var colled = decimal.Parse(Balance) - BillAmount;
-
                     OracleCommand Recharge = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT_RECH SET PAID_DONE='N'  WHERE PAAR_SEQ = '" + rechNo + "'  ", conn);
                     Recharge.Connection = conn;
                     Recharge.CommandType = CommandType.Text;
                     Recharge.ExecuteNonQuery();
 
-
-                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_BALANCE ='" + colled + "'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);
-                    UpdateAccount.Connection = conn;
-                    UpdateAccount.CommandType = CommandType.Text;
+                    // Calculate in SQL: a NULL balance is treated as 0 instead of
+                    // failing in decimal.Parse("").
+                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_BALANCE = NVL(ACCOUNT_BALANCE, 0) - :AMOUNT WHERE PF_SEQ = :PFSEQ", conn);
+                    UpdateAccount.BindByName = true;
+                    UpdateAccount.Parameters.Add("AMOUNT", OracleDbType.Decimal).Value = BillAmount;
+                    UpdateAccount.Parameters.Add("PFSEQ", OracleDbType.Int32).Value = PFSEQ;
                     UpdateAccount.ExecuteNonQuery();
 
 
@@ -267,16 +269,12 @@ namespace NEWDMS.Manager
                 if (paymode == "ACT")
                 {
 
-                    DataSet1TableAdapters.QueriesTableAdapter Qu = new DataSet1TableAdapters.QueriesTableAdapter();
-                    var Balance = Qu.GetPatientBalanceAccount(PFSEQ).ToString();
-                    var CONSUMED = Qu.GetPatientCONSUMEDAccount(PFSEQ).ToString();
-
-                    var UpdateBalance = decimal.Parse(Balance) + BillAmount;
-                    var colledCONSUMED = decimal.Parse(CONSUMED) - BillAmount;
-
-                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED='" + colledCONSUMED + "', ACCOUNT_BALANCE='" + UpdateBalance + "'  WHERE PF_SEQ = '" + PFSEQ + "'  ", conn);
-                    UpdateAccount.Connection = conn;
-                    UpdateAccount.CommandType = CommandType.Text;
+                    // Return the bill amount to the advance account. NVL treats NULL
+                    // CONSUMED/BALANCE as 0 (decimal.Parse("") used to throw here).
+                    OracleCommand UpdateAccount = new OracleCommand("UPDATE PATIENT_ADVANCE_ACCOUNT SET ACCOUNT_CONSUMED = NVL(ACCOUNT_CONSUMED, 0) - :AMOUNT, ACCOUNT_BALANCE = NVL(ACCOUNT_BALANCE, 0) + :AMOUNT WHERE PF_SEQ = :PFSEQ", conn);
+                    UpdateAccount.BindByName = true;
+                    UpdateAccount.Parameters.Add("AMOUNT", OracleDbType.Decimal).Value = BillAmount;
+                    UpdateAccount.Parameters.Add("PFSEQ", OracleDbType.Int32).Value = PFSEQ;
                     UpdateAccount.ExecuteNonQuery();
 
 

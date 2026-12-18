@@ -39,3 +39,4 @@ tools/localdb/*.exe
 Thumbs.db
 desktop.ini
 
+docs/Output.txt

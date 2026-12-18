@@ -226,6 +226,12 @@
                 success: function (data) {
                     alert('Save Sucessfully');
                     //clear();
+                },
+                error: function (xhr) {
+                    var message = xhr.responseJSON && xhr.responseJSON.Message
+                        ? xhr.responseJSON.Message
+                        : 'Save failed';
+                    alert(message);
                 }
             });
         }
